@@ -74,7 +74,8 @@ harbor:
     ignoreUnfixed: true
     severity: 'MEDIUM,HIGH,CRITICAL'
 
-  traces:
+  trace:
     enabled: true
+    provider: otel
     otel:
       endpoint: opentelemetry-collector-gateway.otel.svc.cluster.local:4318
