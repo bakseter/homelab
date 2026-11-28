@@ -210,6 +210,16 @@ spec:
         - ports:
             - port: '5432'
               protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: otel
+            app.kubernetes.io/instance: opentelemetry-collector
+            app.kubernetes.io/name: gateway
+      toPorts:
+        - ports:
+            - port: '4318'
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
