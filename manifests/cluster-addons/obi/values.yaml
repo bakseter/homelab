@@ -14,10 +14,21 @@ opentelemetry-ebpf-instrumentation:
       discovery:
         instrument:
           - k8s_namespace: 'authentik'
+          - k8s_namespace: 'cert-manager'
           - k8s_namespace: 'cloudflared'
+          - k8s_namespace: 'cnpg-system'
+          - k8s_namespace: 'democratic-csi'
+          - k8s_namespace: 'external-dns'
           - k8s_namespace: 'forgejo'
           - k8s_namespace: 'immich'
+          - k8s_namespace: 'kubelet-serving-cert-approver'
+          - k8s_namespace: 'longhorn-system'
           - k8s_namespace: 'media'
+          - k8s_namespace: 'sealed-secrets'
+          - k8s_namespace: 'system-upgrade'
+          - k8s_namespace: 'technitium'
+          - k8s_namespace: 'vaultwarden'
+          - k8s_namespace: 'velero'
 
       ebpf:
         context_propagation: headers
