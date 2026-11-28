@@ -16,22 +16,20 @@ argo-cd:
     params:
       server.insecure: true
       controller.diff.server.side: 'true'
+      otlp.address: opentelemetry-collector-gateway.otel.svc.cluster.local:4317
+      otlp.insecure: 'true'
 
     cm:
       url: https://argocd.sre.bakseter.net
-
+      kustomize.buildOptions: --enable-helm
       admin.enabled: false
+
       oidc.config: |
         name: Authentik
         issuer: https://authentik.bakseter.no/application/o/argocd/
         clientID: argocd
         clientSecret: $argocd-authentik:clientSecret
         requestedScopes: ["openid", "profile", "email", "groups"]
-
-      kustomize.buildOptions: --enable-helm
-
-      otlp.address: opentelemetry-collector-gateway.otel.svc.cluster.local:4317
-      otlp.insecure: 'true'
 
     rbac:
       scopes: '[groups, email]'
