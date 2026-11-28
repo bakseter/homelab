@@ -186,6 +186,15 @@ spec:
 
     - toEndpoints:
         - matchLabels:
+            app.kubernetes.io/name: harbor
+            app.kubernetes.io/component: registry
+      toPorts:
+        - ports:
+            - port: '8080'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
             app.kubernetes.io/instance: harbor-database
       toPorts:
         - ports:
@@ -280,6 +289,15 @@ spec:
         - ports:
             - port: '5000'
               protocol: TCP
+            - port: '8080'
+              protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: harbor
+            app.kubernetes.io/component: jobservice
+      toPorts:
+        - ports:
             - port: '8080'
               protocol: TCP
 
