@@ -22,7 +22,6 @@ opentelemetry-ebpf-instrumentation:
           - k8s_namespace: 'forgejo'
           - k8s_namespace: 'immich'
           - k8s_namespace: 'kubelet-serving-cert-approver'
-          - k8s_namespace: 'longhorn-system'
           - k8s_namespace: 'media'
           - k8s_namespace: 'sealed-secrets'
           - k8s_namespace: 'system-upgrade'
