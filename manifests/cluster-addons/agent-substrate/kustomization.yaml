@@ -131,6 +131,11 @@ patches:
       name: atelet
     patch: |-
       - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          node-role.bakseter.net/agent: 'true'
+
+      - op: add
         path: /spec/template/spec/tolerations/2
         value:
           key: node-role.bakseter.net/agent
