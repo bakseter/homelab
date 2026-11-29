@@ -136,8 +136,8 @@ kube-prometheus-stack:
       image:
         registry: quay.io
         repository: prometheus/alertmanager
-        tag: v0.34.2
-        sha: 39d8bb3966c694a124428a3a88fbcffd40bd069129ecd47c059f8a3f17c55f3b
+        tag: v0.35.1
+        sha: 03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
 
       externalUrl: https://alertmanager.int.bakseter.net
       secrets:
