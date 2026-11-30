@@ -10,7 +10,7 @@ tempo:
 
     reportingEnabled: false
 
-    retention: 336h # 14 days
+    retention: 168h # 7 days
 
     storage:
       trace:
