@@ -27,7 +27,7 @@ rustfs:
 
   storageclass:
     name: longhorn
-    dataStorageSize: 50Gi
+    dataStorageSize: 60Gi
     logStorageSize: 5Gi
 
   ingress:
