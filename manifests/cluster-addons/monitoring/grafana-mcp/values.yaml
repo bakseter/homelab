@@ -12,6 +12,7 @@ grafana-mcp:
 
   extraArgs:
     - --transport=streamable-http
+    - --allowed-hosts=localhost:8000,127.0.0.1:8000,[::1]:8000,grafana-mcp:8000,grafana-mcp.monitoring:8000,grafana-mcp.monitoring.svc:8000,grafana-mcp.monitoring.svc.cluster.local:8000,mcp-gateway.agentgateway-system.svc.cluster.local
 
   env:
     GRAFANA_USAGE_STATS: 'disabled'
