@@ -246,8 +246,9 @@ spec:
         - matchName: cr.agentgateway.dev
         - matchName: democratic-csi.github.io
         - matchName: ghcr.io
+        - matchName: garagehq.deuxfleurs.fr
         - matchName: github.com
-        - matchName: git.deuxfleurs.fr
+        # - matchName: git.deuxfleurs.fr
         - matchName: helm.cilium.io
         - matchName: helm.goharbor.io
         - matchName: helm.openwebui.com
