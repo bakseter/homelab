@@ -1,0 +1,24 @@
+apiVersion: garage.rajsingh.info/v1beta2
+kind: GarageCluster
+metadata:
+  name: garage
+spec:
+  zone: us-east-1
+  replication:
+    factor: 2
+  storage:
+    replicas: 1
+    metadata:
+      size: 1Gi
+    data:
+      size: 10Gi
+  gateway:
+    replicas: 2
+  network:
+    rpcBindPort: 3901
+    service:
+      type: ClusterIP
+  admin:
+    adminTokenSecretRef:
+      name: garage-admin-token
+      key: admin-token

@@ -1,17 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: garage
+  name: garage-operator
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: garage
+    namespace: garage-operator-system
     name: admin@homelab
   project: default
   source:
-    path: manifests/cluster-addons/garage
+    path: manifests/cluster-addons/garage-operator
     repoURL: https://github.com/bakseter/homelab.git
     targetRevision: HEAD
   syncPolicy:
