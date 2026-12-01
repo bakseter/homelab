@@ -1,0 +1,7 @@
+apiVersion: v2
+name: garage-umbrella
+version: 0.1.0
+dependencies:
+  - name: garage
+    version: 0.10.7
+    repository: oci://git.deuxfleurs.fr/deuxfleurs/charts
