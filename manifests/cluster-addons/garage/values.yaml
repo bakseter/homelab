@@ -17,6 +17,13 @@ garage:
   garage:
     replicationFactor: 2
 
+  securityContext:
+    allowPrivilegeEscalation: false
+
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
   monitoring:
     metrics:
       enabled: true
