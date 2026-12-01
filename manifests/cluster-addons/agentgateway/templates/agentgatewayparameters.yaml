@@ -4,6 +4,9 @@ metadata:
   name: agentgateway-config
   namespace: agentgateway-system
 spec:
+  env:
+    - name: UI_BASE_PATH
+      value: agentgateway.int.bakseter.net
   service:
     spec:
       type: ClusterIP
@@ -38,9 +41,6 @@ spec:
                   drop:
                     - ALL
                 readOnlyRootFilesystem: true
-                env:
-                  - name: UI_BASE_PATH
-                    value: agentgateway.int.bakseter.net
   modelCatalog:
     sources:
       - configMap:
