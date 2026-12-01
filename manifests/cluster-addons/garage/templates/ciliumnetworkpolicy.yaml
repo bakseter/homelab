@@ -94,8 +94,9 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: 'opentelemetry-collector.otel.svc.cluster.local'
-              - matchName: 'garage.garage.svc.cluster.local'
+#             - matchName: 'opentelemetry-collector.otel.svc.cluster.local'
+#             - matchName: 'garage.garage.svc.cluster.local'
+              - matchPattern: '*'
 
     - toEntities:
         - kube-apiserver
