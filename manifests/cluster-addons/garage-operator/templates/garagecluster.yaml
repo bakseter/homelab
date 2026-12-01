@@ -14,6 +14,12 @@ spec:
       size: 10Gi
   gateway:
     replicas: 2
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+    securityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
   network:
     rpcBindPort: 3901
     service:
