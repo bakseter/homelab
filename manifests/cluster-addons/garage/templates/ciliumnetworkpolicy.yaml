@@ -65,7 +65,7 @@ spec:
             - port: '3900'
               protocol: TCP
 
-    - toEndpoints:
+    - fromEndpoints:
        - matchLabels:
            app.kubernetes.io/name: garage
       toPorts:
