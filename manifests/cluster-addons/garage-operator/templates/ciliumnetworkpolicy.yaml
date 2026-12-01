@@ -2,7 +2,7 @@ apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
   name: garage
-  namespace: garage
+  namespace: garage-operator-system
 spec:
   endpointSelector:
     matchLabels:
