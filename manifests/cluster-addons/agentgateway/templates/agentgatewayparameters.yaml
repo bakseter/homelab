@@ -16,9 +16,6 @@ spec:
     spec:
       template:
         spec:
-          env:
-            - name: UI_BASE_PATH
-              value: agentgateway.int.bakseter.net
           securityContext:
             runAsNonRoot: true
             runAsUser: 65534
@@ -41,6 +38,9 @@ spec:
                   drop:
                     - ALL
                 readOnlyRootFilesystem: true
+                env:
+                  - name: UI_BASE_PATH
+                    value: agentgateway.int.bakseter.net
   modelCatalog:
     sources:
       - configMap:

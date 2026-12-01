@@ -2,6 +2,7 @@ apiVersion: garage.rajsingh.info/v1beta2
 kind: GarageCluster
 metadata:
   name: garage
+  namespace: garage-operator-system
 spec:
   zone: us-east-1
   replication:
