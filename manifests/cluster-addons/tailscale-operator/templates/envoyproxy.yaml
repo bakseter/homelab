@@ -11,6 +11,7 @@ spec:
         name: tailscale-int-gateway
         type: LoadBalancer
         loadBalancerClass: tailscale
+        allocateLoadBalancerNodePorts: false
         annotations:
           tailscale.com/hostname: gateway-envoy-int
           tailscale.com/proxy-group: envoy-gateway
@@ -95,6 +96,7 @@ spec:
         name: tailscale-home-gateway
         type: LoadBalancer
         loadBalancerClass: tailscale
+        allocateLoadBalancerNodePorts: false
         annotations:
           tailscale.com/hostname: gateway-envoy-home
           tailscale.com/proxy-group: envoy-gateway
@@ -179,6 +181,7 @@ spec:
         name: tailscale-sre-gateway
         type: LoadBalancer
         loadBalancerClass: tailscale
+        allocateLoadBalancerNodePorts: false
         annotations:
           tailscale.com/hostname: gateway-envoy-sre
           tailscale.com/proxy-group: envoy-gateway
