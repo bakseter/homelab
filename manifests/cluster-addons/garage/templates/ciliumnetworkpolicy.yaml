@@ -1,12 +1,12 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: rustfs
-  namespace: rustfs
+  name: garage
+  namespace: garage
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: rustfs
+      app.kubernetes.io/name: garage
 
   ingress:
     - fromEndpoints:
@@ -62,7 +62,7 @@ spec:
             app: ate-api-server
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 
     - fromEndpoints:
@@ -72,5 +72,25 @@ spec:
             gateway.envoyproxy.io/owning-gateway-name: tailscale-int
       toPorts:
         - ports:
-            - port: '9001'
+            - port: '3902'
+              protocol: TCP
+
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '*'
+
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
               protocol: TCP
