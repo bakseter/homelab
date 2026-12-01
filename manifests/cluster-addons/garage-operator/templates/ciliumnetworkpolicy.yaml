@@ -94,8 +94,6 @@ spec:
               protocol: ANY
           rules:
             dns:
-#             - matchName: 'opentelemetry-collector.otel.svc.cluster.local'
-#             - matchName: 'garage.garage.svc.cluster.local'
               - matchPattern: '*'
 
     - toEntities:
@@ -143,6 +141,18 @@ spec:
               protocol: TCP
 
   egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '*'
+
     - toEntities:
         - kube-apiserver
       toPorts:
