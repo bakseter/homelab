@@ -4,4 +4,5 @@ version: 0.1.0
 dependencies:
   - name: garage
     version: 0.10.7
-    repository: oci://git.deuxfleurs.fr/deuxfleurs/charts
+    # TODO: use OCI when it's back up
+    repository: https://garagehq.deuxfleurs.fr/_helm
