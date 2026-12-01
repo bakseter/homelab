@@ -89,3 +89,12 @@ spec:
           kind: Service
           name: agentgateway-proxy
           port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ui
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: agentgateway-proxy
+          port: 15000
