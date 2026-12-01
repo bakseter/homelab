@@ -78,3 +78,18 @@ velero:
       drop:
         - ALL
     readOnlyRootFilesystem: true
+
+  serviceMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+
+  nodeAgentPodMonitor:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack
+
+  prometheusRule:
+    enabled: true
+    additionalLabels:
+      release: kube-prometheus-stack

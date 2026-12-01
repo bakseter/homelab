@@ -40,6 +40,7 @@ kube-prometheus-stack:
               - mandagsmiddag
               - monitoring
               - system-upgrade
+              - velero
 
       podMonitorNamespaceSelector:
         matchExpressions:
@@ -52,6 +53,7 @@ kube-prometheus-stack:
               - cnpg-system
               - envoy-gateway-system
               - iperf3
+              - velero
 
       probeNamespaceSelector:
         matchExpressions:
@@ -67,7 +69,8 @@ kube-prometheus-stack:
               recurring-job.longhorn.io/source: enabled
               recurring-job-group.longhorn.io/fstrim: enabled
           spec:
-            accessModes: ['ReadWriteOnce']
+            accessModes:
+              - ReadWriteOnce
             resources:
               requests:
                 storage: 75Gi
