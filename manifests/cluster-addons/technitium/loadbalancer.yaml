@@ -9,6 +9,7 @@ metadata:
 spec:
   type: LoadBalancer
   loadBalancerClass: tailscale
+  allocateLoadBalancerNodePorts: false
   ports:
     - name: dns-udp
       port: 53
