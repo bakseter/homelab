@@ -22,7 +22,7 @@ spec:
         spec:
           restartPolicy: Never
           containers:
-            - image: ghcr.io/bakseter/homelab/alpine-git-cacerts:latest@sha256:85ac66d9931b89df56639e8713bbbd6c2e42dff1bc5a9c92f83f21b027683254
+            - image: ghcr.io/bakseter/homelab/alpine-git-cacerts:latest@sha256:892cc6893f43332e941ec5e5d7c2e860b268d2c269ea3e3111ebec5889abf548
               name: homelab-copier
               command:
                 - /bin/sh
