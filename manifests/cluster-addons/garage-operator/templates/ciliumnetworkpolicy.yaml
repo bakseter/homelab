@@ -1,14 +1,71 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
+  name: garage-operator
+  namespace: garage-operator-system
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: garage-operator
+
+  ingress:
+    # webhook
+    - fromEntities:
+        - remote-node
+      toPorts:
+        - ports:
+            - port: '9443'
+              protocol: TCP
+
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '*'
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: garage
+            app.kubernetes.io/managed-by: garage-operator
+      toPorts:
+        - ports:
+            - port: '3903'
+              protocol: TCP
+
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
   name: garage
   namespace: garage-operator-system
 spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: garage
+      app.kubernetes.io/managed-by: garage-operator
 
   ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: garage-operator
+      toPorts:
+        - ports:
+            - port: '3903'
+              protocol: TCP
+
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
@@ -66,8 +123,8 @@ spec:
               protocol: TCP
 
     - fromEndpoints:
-       - matchLabels:
-           app.kubernetes.io/name: garage
+        - matchLabels:
+            app.kubernetes.io/name: garage
       toPorts:
         - ports:
             - port: '3901'
@@ -104,8 +161,8 @@ spec:
               protocol: TCP
 
     - toEndpoints:
-       - matchLabels:
-           app.kubernetes.io/name: garage
+        - matchLabels:
+            app.kubernetes.io/name: garage
       toPorts:
         - ports:
             - port: '3901'
@@ -120,42 +177,3 @@ spec:
         - ports:
             - port: '4317'
               protocol: ANY
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: garage-operator
-  namespace: garage-operator-system
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/name: garage-operator
-
-  ingress:
-    # webhook
-    - fromEntities:
-        - remote-node
-      toPorts:
-        - ports:
-            - port: '9443'
-              protocol: TCP
-
-  egress:
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: '53'
-              protocol: ANY
-          rules:
-            dns:
-              - matchPattern: '*'
-
-    - toEntities:
-        - kube-apiserver
-      toPorts:
-        - ports:
-            - port: '6443'
-              protocol: TCP
