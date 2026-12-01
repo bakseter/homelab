@@ -4,4 +4,4 @@ version: 0.1.0
 dependencies:
   - name: garage-operator
     version: 0.9.4
-    repository: oci://ghcr.io/rajsinghtech/charts/garage-operator
+    repository: oci://ghcr.io/rajsinghtech/charts
