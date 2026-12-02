@@ -18,7 +18,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: iperf3
-          image: networkstatic/iperf3:latest@sha256:d8767f2888155902ec72760f9ba8dd6fb16ff73256a8e02572c109aecc23269b
+          image: networkstatic/iperf3:latest@sha256:c5b1107e2cd6095cc2130e121147edce9b1ec12b9050c87d1919f27d6ab6bae6
           command: ['/bin/sh', '/opt/iperf3/run.sh']
           env:
             - name: MY_IP
