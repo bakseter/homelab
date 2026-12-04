@@ -16,12 +16,6 @@ spec:
         - ports:
             - port: '9115'
               protocol: TCP
-          rules:
-            http:
-              - path: /probe
-                method: GET
-              - path: /metrics
-                method: GET
 
   egress:
     - toEndpoints:
