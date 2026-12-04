@@ -46,6 +46,10 @@ spec:
         - ports:
             - port: '8080'
               protocol: TCP
+        - rules:
+            http:
+              - path: /metrics
+                method: GET
 
     - toEndpoints:
         - matchLabels:
@@ -65,6 +69,11 @@ spec:
     - toEntities:
         - host
         - remote-node
+      toPorts:
+        - rules:
+            http:
+              - path: /metrics
+                method: GET
 
     - toEndpoints:
         - matchLabels:
@@ -73,6 +82,25 @@ spec:
         - ports:
             - port: '9115'
               protocol: TCP
+          rules:
+            http:
+              - path: /metrics
+                method: GET
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: loki
+            app.kubernetes.io/instance: loki
+      toPorts:
+        - ports:
+            - port: '3100'
+              protocol: TCP
+            - port: '4040'
+              protocol: TCP
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
     # Any pod in any other namespace, for scrape
     - toEndpoints:
@@ -81,6 +109,10 @@ spec:
               operator: NotIn
               values:
                 - monitoring
+      toPorts:
+        - rules:
+            http:
+              - method: GET
 
     # Scrape Proxmox node exporters
     - toCIDRSet:
@@ -93,6 +125,10 @@ spec:
         - ports:
             - port: '9100'
               protocol: TCP
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy

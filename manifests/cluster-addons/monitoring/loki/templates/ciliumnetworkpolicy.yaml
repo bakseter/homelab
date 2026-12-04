@@ -71,6 +71,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -323,6 +324,7 @@ spec:
       toPorts:
         - ports:
             - port: '4040'
+              protocol: TCP
           rules:
             http:
               - path: /metrics
