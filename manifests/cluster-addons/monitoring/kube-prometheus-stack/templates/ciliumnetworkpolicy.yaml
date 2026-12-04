@@ -81,6 +81,8 @@ spec:
             http:
               - path: /probe
                 method: GET
+              - path: /metrics
+                method: GET
 
     - toEndpoints:
         - matchLabels:
