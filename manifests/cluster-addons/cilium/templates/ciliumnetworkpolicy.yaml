@@ -152,6 +152,15 @@ spec:
     matchLabels:
       k8s-app: metrics-server
 
+  ingress:
+    - fromEntities:
+        - remote-node
+        - host
+      toPorts:
+        - ports:
+            - port: '10250'
+              protocol: TCP
+
   egress:
     - toEntities:
         - kube-apiserver
