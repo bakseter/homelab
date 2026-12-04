@@ -106,8 +106,9 @@ cilium:
               filePath: stdout
               fileMaxSizeMb: 10
               fileMaxBackups: 5
-              allowList:
-                - '{"verdict":["DROPPED","ERROR"]}'
+              includeFilters:
+                - verdict:
+                    - DROPPED
 
     metrics:
       enableOpenMetrics: true
