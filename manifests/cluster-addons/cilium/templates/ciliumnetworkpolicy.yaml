@@ -68,7 +68,7 @@ spec:
       toPorts:
         - ports:
            - port: '53'
-             protocol: TCP
+             protocol: ANY
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
