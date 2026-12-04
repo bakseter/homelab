@@ -18,7 +18,7 @@
           ./nixos/configuration.nix
           {
             nixpkgs.overlays = [
-              (_: _: { inherit (nixpkgs-unstable.legacyPackages.${system}) tailscale talosctl; })
+              (_: _: { inherit (nixpkgs-unstable.legacyPackages.${system}) cilium-cli hubble tailscale talosctl; })
             ];
 
             nix.channel.enable = false;
