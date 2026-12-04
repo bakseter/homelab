@@ -146,6 +146,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
@@ -424,6 +425,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
@@ -551,6 +553,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
@@ -634,6 +637,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
@@ -738,6 +742,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
@@ -770,6 +775,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocl: TCP
           rules:
             http:
               - path: /metrics
