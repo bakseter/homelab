@@ -9,6 +9,8 @@ node-feature-discovery:
         type: RuntimeDefault
 
   master:
+    revisionHistoryLimit: 5
+
     securityContext:
       seccompProfile:
         type: RuntimeDefault
@@ -30,9 +32,12 @@ node-feature-discovery:
       memory: 256Mi
 
   worker:
+    revisionHistoryLimit: 5
+
     securityContext:
       seccompProfile:
         type: RuntimeDefault
+
     config:
       core:
         featureSources: ['all', '-system']

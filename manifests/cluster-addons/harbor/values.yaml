@@ -1,15 +1,18 @@
 harbor:
   core:
+    revisionHistoryLimit: 5
     image:
       repository: docker.io/goharbor/harbor-core
       tag: v2.16.0@sha256:9174a38ef7de02a6b2aa228906465e0e46426ba6f3e6c900cd6090ceaec1c3e7
 
   portal:
+    revisionHistoryLimit: 5
     image:
       repository: docker.io/goharbor/harbor-portal
       tag: v2.16.0@sha256:60411e3b273d9b27aa8e95871c7f8f3e6b4de512e72e19f40fca910e60518c3c
 
   jobservice:
+    revisionHistoryLimit: 5
     image:
       repository: docker.io/goharbor/harbor-jobservice
       tag: v2.16.0@sha256:0f55399b8b8316f30976a5474c4cecb3641ee988496e68f3c218ecc7e1324ab4
@@ -29,6 +32,7 @@ harbor:
       existingSecret: harbor-database-app
 
   registry:
+    revisionHistoryLimit: 5
     registry:
       image:
         repository: docker.io/goharbor/registry-photon

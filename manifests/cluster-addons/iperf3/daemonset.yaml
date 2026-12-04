@@ -4,6 +4,7 @@ metadata:
   name: iperf3-node
   namespace: iperf3
 spec:
+  revisionHistoryLimit: 5
   selector:
     matchLabels:
       app.kubernetes.io/name: iperf3
@@ -122,6 +123,7 @@ metadata:
   name: iperf3-pod
   namespace: iperf3
 spec:
+  revisionHistoryLimit: 5
   selector:
     matchLabels:
       app.kubernetes.io/name: iperf3

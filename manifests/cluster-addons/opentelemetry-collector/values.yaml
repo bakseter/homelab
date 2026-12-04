@@ -6,6 +6,8 @@ agent:
     repository: otel/opentelemetry-collector-k8s
     tag: 0.166.0@sha256:63bcccd12e33bc33eccd8b2d207463c983fd1b452c7c6f02d6cb9758c5d553b7
 
+  revisionHistoryLimit: 5
+
   presets:
     logsCollection:
       enabled: true
@@ -67,6 +69,8 @@ gateway:
   image:
     repository: otel/opentelemetry-collector-contrib
     tag: 0.166.0@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f
+
+  revisionHistoryLimit: 5
 
   presets:
     kubernetesAttributes:

@@ -7,10 +7,6 @@ spec:
   replicas: 3
   revisionHistoryLimit: 5
   template:
-    metadata:
-      annotations:
-        instrumentation.opentelemetry.io/inject-go: 'true'
-        instrumentation.opentelemetry.io/otel-go-auto-target-exe: '/usr/local/bin/cloudflared'
     spec:
       affinity:
         podAntiAffinity:
