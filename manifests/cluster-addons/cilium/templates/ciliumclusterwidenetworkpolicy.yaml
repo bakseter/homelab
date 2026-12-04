@@ -1,26 +1,28 @@
 apiVersion: cilium.io/v2
 kind: CiliumClusterwideNetworkPolicy
 metadata:
-  name: default-deny
+  name: allow-cilium-health-checks
 spec:
   endpointSelector:
-    matchExpressions:
-      - key: io.kubernetes.pod.namespace
-        operator: Exists
-      - key: io.kubernetes.pod.namespace
-        operator: NotIn
-        values:
-          - kube-system
-          - cert-manager # TODO: make netpol and remove
-
-  enableDefaultDeny:
-    ingress: true
-    egress: true
+    matchLabels:
+      reserved:health: ''
 
   ingress:
-    - {}
-  egress:
-    - {}
+    - fromEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: '4240'
+              protocol: TCP
+
+    - fromEntities:
+        - host
+        - remote-node
+      icmps:
+        - fields:
+            - type: EchoRequest
+              family: IPv4
 ---
 apiVersion: cilium.io/v2
 kind: CiliumClusterwideNetworkPolicy
@@ -45,3 +47,14 @@ spec:
         - ports:
             - port: '37278'
               protocol: ANY
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: allow-host-ingress
+spec:
+  endpointSelector: {}
+
+  ingress:
+    - fromEntities:
+        - host
