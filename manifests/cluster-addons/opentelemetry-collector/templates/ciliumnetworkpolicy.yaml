@@ -82,7 +82,6 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: 'loki-gateway.monitoring.svc.cluster.local'
               - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
 
     - toEndpoints:

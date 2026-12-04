@@ -144,7 +144,8 @@ gateway:
           - key: k8s.cluster.name
             value: homelab
             action: upsert
-      batch: {}
+      batch:
+        send_batch_max_size: 2000
 
     exporters:
       otlphttp/loki:
