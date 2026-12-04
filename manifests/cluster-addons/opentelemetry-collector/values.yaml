@@ -62,7 +62,7 @@ gateway:
   nameOverride: gateway
   fullnameOverride: opentelemetry-collector-gateway
   mode: deployment
-  replicaCount: 3
+  replicaCount: 2
 
   image:
     repository: otel/opentelemetry-collector-contrib
