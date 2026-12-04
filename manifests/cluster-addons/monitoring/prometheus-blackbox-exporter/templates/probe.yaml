@@ -37,7 +37,7 @@ metadata:
 spec:
   jobName: tls
   interval: 1h
-  module: http_2xx
+  module: tls_connect
   prober:
     url: prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
   targets:

@@ -16,7 +16,7 @@ spec:
   podMetricsEndpoints:
     - port: metrics
       path: /stats/prometheus
-      interval: 60s
+      interval: 30s
       scrapeTimeout: 10s
 
       # target labels: which Gateway this proxy belongs to

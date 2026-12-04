@@ -149,6 +149,10 @@ gateway:
         send_batch_max_size: 4000
 
     exporters:
+      prometheusremotewrite:
+        endpoint: http://prometheus-operator.monitoring.svc.cluster.local:9090/api/v1/write
+        resource_to_telemetry_conversion:
+          enabled: true
       otlphttp/loki:
         endpoint: http://loki-gateway.monitoring.svc.cluster.local/otlp
         sending_queue:
@@ -167,10 +171,10 @@ gateway:
 
     service:
       pipelines:
-        traces:
+        metrics:
           receivers: [otlp]
           processors: [memory_limiter, k8sattributes, resource, batch]
-          exporters: [otlp/tempo]
+          exporters: [prometheusremotewrite]
         logs:
           receivers: [otlp]
           processors:
@@ -182,3 +186,7 @@ gateway:
               batch,
             ]
           exporters: [otlphttp/loki]
+        traces:
+          receivers: [otlp]
+          processors: [memory_limiter, k8sattributes, resource, batch]
+          exporters: [otlp/tempo]

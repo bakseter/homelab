@@ -17,6 +17,9 @@ kube-prometheus-stack:
 
       externalUrl: https://prometheus.int.bakseter.net
 
+      externalLabels:
+        cluster: homelab
+
       # for Tempo
       enableRemoteWriteReceiver: true
       enableFeatures:
@@ -136,6 +139,17 @@ kube-prometheus-stack:
     enabled: true
 
     alertmanagerSpec:
+      replicas: 2
+
+      storage:
+        volumeClaimTemplate:
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 1Gi
+
       image:
         registry: quay.io
         repository: prometheus/alertmanager

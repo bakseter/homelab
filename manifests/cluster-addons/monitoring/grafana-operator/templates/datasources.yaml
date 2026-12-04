@@ -32,6 +32,16 @@ spec:
           datasourceUid: tempo
           url: '${__value.raw}'
           urlDisplayLabel: 'View trace'
+      logsToMetricsV2:
+        - datasourceUid: prometheus
+          tags:
+            - key: k8s.namespace.name
+              value: namespace
+            - key: k8s.pod.name
+              value: pod
+          queries:
+            - name: 'Error rate'
+              query: 'sum(rate(container_cpu_usage_seconds_total{namespace="$namespace",pod="$pod"}[5m]))'
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
