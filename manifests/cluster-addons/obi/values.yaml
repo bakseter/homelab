@@ -13,6 +13,8 @@ opentelemetry-ebpf-instrumentation:
 
       discovery:
         instrument:
+          - k8s_namespace: 'agentgateway-system'
+            k8s_deployment_name: 'mistral-reasoning-normalizer'
           - k8s_namespace: 'authentik'
           - k8s_namespace: 'cert-manager'
           - k8s_namespace: 'cloudflared'
