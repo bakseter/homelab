@@ -65,6 +65,17 @@ spec:
             - port: '51326'
               protocol: TCP
 
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -127,6 +138,17 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
     - fromEndpoints:
         - matchLabels:
@@ -295,6 +317,17 @@ spec:
             - port: '8080'
               protocol: TCP
 
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '4040'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -382,6 +415,17 @@ spec:
         - ports:
             - port: '7946'
               protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
   egress:
     - toEndpoints:
@@ -499,6 +543,17 @@ spec:
             - port: '7946'
               protocol: TCP
 
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -570,6 +625,17 @@ spec:
         - ports:
             - port: '7946'
               protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
     - fromEndpoints:
         - matchLabels:
@@ -663,6 +729,17 @@ spec:
         - ports:
             - port: '9095'
               protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -684,6 +761,18 @@ spec:
         - ports:
             - port: '9095'
               protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '3100'
+          rules:
+            http:
+              - path: /metrics
+                method: GET
+
   egress:
     - toEndpoints:
         - matchLabels:
