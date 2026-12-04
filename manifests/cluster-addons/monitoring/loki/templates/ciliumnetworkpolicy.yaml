@@ -139,6 +139,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
+              protocol: TCP
 
     - fromEndpoints:
         - matchLabels:
@@ -146,7 +147,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -425,7 +426,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -553,7 +554,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -637,7 +638,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -742,7 +743,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
@@ -775,7 +776,7 @@ spec:
       toPorts:
         - ports:
             - port: '3100'
-              protocl: TCP
+              protocol: TCP
           rules:
             http:
               - path: /metrics
