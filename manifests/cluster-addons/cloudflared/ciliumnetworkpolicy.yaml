@@ -58,6 +58,7 @@ spec:
 
     - toFQDNs:
         - matchName: 'api.cloudflare.com'
+        - matchName: 'update.argotunnel.com'
       toPorts:
         - ports:
             - port: '443'
