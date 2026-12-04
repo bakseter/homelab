@@ -44,11 +44,10 @@ spec:
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/instance: tempo
-            app.kubernetes.io/name: tempo
+            app.kubernetes.io/name: prometheus
       toPorts:
         - ports:
-            - port: '4317'
+            - port: '9090'
               protocol: TCP
 
     - toEndpoints:
@@ -60,6 +59,17 @@ spec:
         - ports:
             - port: '8080'
               protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/instance: tempo
+            app.kubernetes.io/name: tempo
+      toPorts:
+        - ports:
+            - port: '4317'
+              protocol: TCP
+
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -84,16 +94,6 @@ spec:
           rules:
             dns:
               - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
-
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/name: loki
-            app.kubernetes.io/component: gateway
-      toPorts:
-        - ports:
-            - port: '8080'
-              protocol: TCP
 
     - toEndpoints:
         - matchLabels:
