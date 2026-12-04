@@ -67,6 +67,7 @@ loki:
       retention_period: 720h # TODO: bump back to 1440h
 
       ingestion_rate_mb: 16
+      ingestion_rate_strategy: local
       ingestion_burst_size_mb: 32
 
       otlp_config:
