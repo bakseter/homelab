@@ -61,6 +61,14 @@ spec:
         - ports:
             - port: '6443'
               protocol: TCP
+
+    - toCIDR:
+        - 1.1.1.1/32
+        - 8.8.8.8/32
+      toPorts:
+        - ports:
+           - port: '53'
+             protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
