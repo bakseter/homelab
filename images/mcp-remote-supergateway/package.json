@@ -5,6 +5,6 @@
   "description": "Streamable HTTP bridge in front of mcp-remote",
   "dependencies": {
     "mcp-remote": "0.17.2",
-    "supergateway": "4.3.1"
+    "supergateway": "4.4.0"
   }
 }
