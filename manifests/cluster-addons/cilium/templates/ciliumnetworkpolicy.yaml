@@ -67,8 +67,8 @@ spec:
         - 8.8.8.8/32
       toPorts:
         - ports:
-           - port: '53'
-             protocol: ANY
+            - port: '53'
+              protocol: ANY
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -140,4 +140,30 @@ spec:
       toPorts:
         - ports:
             - port: '6443'
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: metrics-server
+  namespace: kube-system
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s-app: metrics-server
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
+              protocol: TCP
+
+    - toEntities:
+        - remote-node
+        - host
+      toPorts:
+        - ports:
+            - port: '10250'
               protocol: TCP
