@@ -18,6 +18,10 @@ spec:
             k8s:io.kubernetes.pod.namespace: kagent
             app.kubernetes.io/name: kagent-tools
         - matchLabels:
+            k8s:io.kubernetes.pod.namespace: otel
+            app.kubernetes.io/instance: opentelemetry-collector
+            app.kubernetes.io/name: gateway
+        - matchLabels:
             app.kubernetes.io/name: prometheus-blackbox-exporter
         - matchLabels:
             app: grafana
