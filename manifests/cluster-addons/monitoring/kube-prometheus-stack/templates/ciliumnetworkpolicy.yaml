@@ -109,10 +109,6 @@ spec:
               operator: NotIn
               values:
                 - monitoring
-      toPorts:
-        - rules:
-            http:
-              - method: GET
 
     # Scrape Proxmox node exporters
     - toCIDRSet:
