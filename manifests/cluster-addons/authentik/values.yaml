@@ -24,8 +24,8 @@ authentik:
   server:
     image:
       repository: ghcr.io/goauthentik/server
-      tag: 2026.11.0
-      digest: sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398
+      tag: 2026.11.0-distroless
+      digest: sha256:a95847e86f6ba4255129ec9a7e02e1a1eae766e3360a81e9ee3e29e9eec8372a
 
     replicas: 1
 
@@ -166,8 +166,8 @@ authentik:
   worker:
     image:
       repository: ghcr.io/goauthentik/server
-      tag: 2026.11.0
-      digest: sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398
+      tag: 2026.11.0-distroless
+      digest: sha256:a95847e86f6ba4255129ec9a7e02e1a1eae766e3360a81e9ee3e29e9eec8372a
 
     containerSecurityContext:
       allowPrivilegeEscalation: false
