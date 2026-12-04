@@ -3,5 +3,5 @@ name: garage-operator-umbrella
 version: 0.1.0
 dependencies:
   - name: garage-operator
-    version: 0.9.6
+    version: 0.9.7
     repository: oci://ghcr.io/rajsinghtech/charts
