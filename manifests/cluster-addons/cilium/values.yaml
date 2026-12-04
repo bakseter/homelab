@@ -1,4 +1,6 @@
 cilium:
+  ### BEGIN talos
+
   ipam:
     mode: kubernetes
 
@@ -32,10 +34,12 @@ cilium:
 
     hostRoot: /sys/fs/cgroup
 
+  ### END talos
+
+  policyEnforcementMode: always
+
   socketLB:
     hostNamespaceOnly: true
-
-  ### END talos
 
   l2announcements:
     enabled: true
@@ -80,10 +84,8 @@ cilium:
   hubble:
     relay:
       enabled: true
-
       prometheus:
         enabled: true
-
         serviceMonitor:
           enabled: true
           labels:
@@ -95,12 +97,21 @@ cilium:
     dropEventEmitter:
       enabled: true
 
+    export:
+      dynamic:
+        enabled: true
+        config:
+          content:
+            - name: stdout
+              filePath: stdout
+              fileMaxSizeMb: 10
+              fileMaxBackups: 5
+
     metrics:
       enableOpenMetrics: true
 
       dynamic:
         enabled: true
-
         config:
           content:
             - name: dns
