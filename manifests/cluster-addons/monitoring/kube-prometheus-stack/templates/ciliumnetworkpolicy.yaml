@@ -69,11 +69,6 @@ spec:
     - toEntities:
         - host
         - remote-node
-      toPorts:
-        - rules:
-            http:
-              - path: /metrics
-                method: GET
 
     - toEndpoints:
         - matchLabels:
@@ -84,7 +79,7 @@ spec:
               protocol: TCP
           rules:
             http:
-              - path: /metrics
+              - path: /probe
                 method: GET
 
     - toEndpoints:
