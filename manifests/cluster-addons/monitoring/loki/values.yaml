@@ -66,6 +66,9 @@ loki:
       volume_enabled: true
       retention_period: 720h # TODO: bump back to 1440h
 
+      ingrestion_rate_mb: 16
+      ingestion_burst_size_mb: 32
+
       otlp_config:
         resource_attributes:
           ignore_defaults: true

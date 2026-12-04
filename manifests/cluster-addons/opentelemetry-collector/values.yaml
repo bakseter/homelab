@@ -149,6 +149,15 @@ gateway:
     exporters:
       otlphttp/loki:
         endpoint: http://loki-gateway.monitoring.svc.cluster.local/otlp
+        sending_queue:
+          enabled: true
+          queue_size: 10000
+          num_consumers: 10
+        retry_on_failure:
+          enabled: true
+          initial_interval: 1s
+          max_interval: 30s
+          max_elapsed_time: 300s
       otlp/tempo:
         endpoint: tempo.monitoring.svc.cluster.local:4317
         tls:
