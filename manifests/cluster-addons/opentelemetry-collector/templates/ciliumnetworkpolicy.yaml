@@ -32,6 +32,7 @@ spec:
             dns:
               - matchName: 'loki-gateway.monitoring.svc.cluster.local'
               - matchName: 'tempo.monitoring.svc.cluster.local'
+              - matchName: 'prometheus-operated.monitoring.svc.cluster.local'
 
     - toEntities:
         - kube-apiserver
