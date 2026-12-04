@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-all-kube-system
+  name: kube-system
   namespace: kube-system
 spec:
   endpointSelector: {}
@@ -19,7 +19,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-coredns-cluster-ingress-dns-egress
+  name: coredns
   namespace: kube-system
 spec:
   endpointSelector:
@@ -33,6 +33,19 @@ spec:
         - ports:
             - port: '53'
               protocol: ANY
+
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '9153'
+              protocol: TCP
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
   egress:
     - toEntities:
@@ -52,13 +65,27 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-hubble-relay-to-agens-and-coredns
+  name: hubble-relay
   namespace: kube-system
 spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: hubble-relay
       app.kubernetes.io/part-of: cilium
+
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '9966'
+              protocol: TCP
+          rules:
+            http:
+              - path: /metrics
+                method: GET
 
   egress:
     - toEndpoints:
@@ -80,7 +107,7 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-hubble-ui-to-kube-apiserver
+  name: hubble-ui
   namespace: kube-system
 spec:
   endpointSelector:
