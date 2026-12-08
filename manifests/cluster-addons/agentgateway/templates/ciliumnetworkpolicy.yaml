@@ -173,6 +173,8 @@ spec:
               protocol: TCP
             - port: '8103' # grafana-mcp
               protocol: TCP
+            - port: '8104' # fetch-mcp
+              protocol: TCP
 
     - fromEndpoints:
         - matchLabels:
@@ -235,6 +237,15 @@ spec:
       toPorts:
         - ports:
             - port: '8000'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kagent
+            app.kubernetes.io/name: fetch-mcp
+      toPorts:
+        - ports:
+            - port: '3000'
               protocol: TCP
 
     - toFQDNs:

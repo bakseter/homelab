@@ -1,6 +1,6 @@
 FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:5a81133c178ad30d16e45cf046d3ae4f28ca050d2858cdee8dd2a7b4cc83024e AS build
 
-ARG FETCH_VERSION=2026.11.11
+ARG FETCH_VERSION=2026.12.5
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
 RUN uv venv /app/.venv && \

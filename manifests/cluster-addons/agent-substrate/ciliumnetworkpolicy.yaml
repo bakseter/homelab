@@ -267,6 +267,8 @@ spec:
               protocol: TCP
             - port: '8103' # grafana-mcp
               protocol: TCP
+            - port: '8104' # fetch-mcp
+              protocol: TCP
 
     - toEndpoints:
         - matchLabels:

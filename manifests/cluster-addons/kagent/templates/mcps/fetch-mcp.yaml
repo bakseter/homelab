@@ -1,0 +1,132 @@
+apiVersion: api.kagent.dev/v1alpha3
+kind: RemoteMCPServer
+metadata:
+  name: fetch-mcp
+  namespace: kagent
+spec:
+  description: Fetch web content
+  url: http://mcp-gateway.agentgateway-system.svc.cluster.local:8104/mcp
+  protocol: STREAMABLE_HTTP
+---
+kind: Deployment
+metadata:
+  name: fetch-mcp
+  namespace: kagent
+  labels:
+    app.kubernetes.io/name: fetch-mcp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fetch-mcp
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fetch-mcp
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bridge
+          image: ghcr.io/bakseter/homelab/mcp-server-fetch:latest
+          args: ['--transport', 'streamable-http']
+          ports:
+            - name: mcp
+              containerPort: 3000
+          env:
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: '3000'
+            - name: HOME
+              value: /tmp
+          readinessProbe:
+            tcpSocket:
+              port: mcp
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: mcp
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fetch-mcp
+  namespace: kagent
+  labels:
+    app.kubernetes.io/name: fetch-mcp
+spec:
+  selector:
+    app.kubernetes.io/name: fetch-mcp
+  ports:
+    - name: mcp
+      port: 3000
+      targetPort: mcp
+      appProtocol: http
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: fetch-mcp
+  namespace: kagent
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: fetch-mcp
+
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: agentgateway-system
+            app.kubernetes.io/name: mcp-gateway
+            gateway.networking.k8s.io/gateway-name: mcp-gateway
+      toPorts:
+        - ports:
+            - port: '3000'
+              protocol: TCP
+
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '*'
+
+    - toFQDNs:
+        - matchPattern: '*'
+      toPorts:
+        - ports:
+            - port: '443'
+              protocol: TCP

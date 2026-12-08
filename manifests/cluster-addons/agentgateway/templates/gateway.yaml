@@ -44,3 +44,9 @@ spec:
       allowedRoutes:
         namespaces:
           from: Same
+    - name: fetch
+      protocol: HTTP
+      port: 8104
+      allowedRoutes:
+        namespaces:
+          from: Same
