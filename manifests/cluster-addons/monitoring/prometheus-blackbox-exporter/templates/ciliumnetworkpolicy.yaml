@@ -62,6 +62,26 @@ spec:
               values:
                 - monitoring
 
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: technitium
+            app.kubernetes.io/name: technitium
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+
+    - toCIDR:
+        - 1.1.1.1/32
+        - 8.8.8.8/32
+      toPorts:
+        - ports:
+            - port: '53'
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '*'
+
     - toFQDNs:
         - matchName: 'authentik.bakseter.no'
         - matchName: 'bakseter.no'

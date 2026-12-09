@@ -1,0 +1,61 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: dns-probes
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  jobName: dns
+  interval: 60s
+  scrapeTimeout: 10s
+  module: dns_udp
+  prober:
+    url: prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        # technitium
+        - dns://technitium-primary.technitium.svc.cluster.local:53
+        - dns://technitium-secondary.technitium.svc.cluster.local:53
+        - dns://technitium-tertiary.technitium.svc.cluster.local:53
+        # control: external resolvers
+        - dns://1.1.1.1:53
+        - dns://8.8.8.8:53
+      labels:
+        probe_type: dns
+  metricRelabelings:
+    - sourceLabels: [instance]
+      regex: 'dns://([^.:]+).*'
+      targetLabel: instance
+      replacement: '$1'
+      action: replace
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: dns-tcp-probes
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  jobName: dns-tcp
+  interval: 60s
+  scrapeTimeout: 10s
+  module: dns_tcp
+  prober:
+    url: prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
+  targets:
+    staticConfig:
+      static:
+        - dns://technitium-primary.technitium.svc.cluster.local:53
+        - dns://1.1.1.1:53
+        - dns://8.8.8.8:53
+      labels:
+        probe_type: dns-tcp
+  metricRelabelings:
+    - sourceLabels: [instance]
+      regex: 'dns://([^.:]+).*'
+      targetLabel: instance
+      replacement: '$1'
+      action: replace

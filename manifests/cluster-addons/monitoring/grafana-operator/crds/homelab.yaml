@@ -2589,6 +2589,328 @@ spec:
             "x": 0,
             "y": 43
           },
+          "id": 263,
+          "panels": [],
+          "title": "DNS Health (technitium split-DNS + control)",
+          "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.99
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 0,
+            "y": 44
+          },
+          "id": 264,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"dns\", instance=~\"technitium.*\"}[7d])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Technitium DNS 7d avail",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.99
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 6,
+            "y": 44
+          },
+          "id": 265,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"dns\", instance=\"1.1.1.1\"}[7d])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "External (1.1.1.1) 7d avail",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 12,
+            "y": 44
+          },
+          "id": 266,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(probe_success{job=~\"dns.*\"} == 0) or vector(0)",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "DNS probes down now",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "unit": "percentunit",
+              "min": 0,
+              "max": 1,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 0.99
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 48
+          },
+          "id": 267,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "min"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=~\"dns.*\"}[$__interval])",
+              "legendFormat": "{{job}}/{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "DNS probe availability (rolling)",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "unit": "s"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 48
+          },
+          "id": 268,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull",
+                "max"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "probe_dns_lookup_time_seconds{job=~\"dns.*\"}",
+              "legendFormat": "{{job}}/{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "DNS query latency",
+          "type": "timeseries"
+        },
+        {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 56
+          },
           "id": 110,
           "panels": [],
           "title": "ArgoCD App Health",
@@ -2677,7 +2999,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 6,
-            "y": 44
+            "y": 57
           },
           "id": 200,
           "options": {
@@ -2770,7 +3092,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 0,
-            "y": 44
+            "y": 57
           },
           "id": 19,
           "options": {
@@ -2914,7 +3236,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 18,
-            "y": 44
+            "y": 57
           },
           "id": 32,
           "options": {
@@ -2975,7 +3297,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 51
+            "y": 64
           },
           "id": 101,
           "panels": [],
@@ -3019,7 +3341,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 12,
-            "y": 52
+            "y": 65
           },
           "id": 240,
           "options": {
@@ -3088,7 +3410,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 18,
-            "y": 52
+            "y": 65
           },
           "id": 241,
           "options": {
@@ -3158,7 +3480,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 0,
-            "y": 52
+            "y": 65
           },
           "id": 10,
           "options": {
@@ -3236,7 +3558,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 6,
-            "y": 52
+            "y": 65
           },
           "id": 11,
           "options": {
@@ -3282,7 +3604,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 58
+            "y": 71
           },
           "id": 102,
           "panels": [],
@@ -3328,7 +3650,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 59
+            "y": 72
           },
           "id": 14,
           "options": {
@@ -3374,7 +3696,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 66
+            "y": 79
           },
           "id": 104,
           "panels": [],
@@ -3423,7 +3745,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 67
+            "y": 80
           },
           "id": 21,
           "options": {
@@ -3470,7 +3792,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 75
+            "y": 88
           },
           "id": 105,
           "panels": [],
@@ -3544,7 +3866,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 76
+            "y": 89
           },
           "id": 24,
           "options": {
@@ -3590,7 +3912,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 76
+            "y": 89
           },
           "id": 25,
           "options": {
@@ -3623,7 +3945,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 83
+            "y": 96
           },
           "id": 201,
           "panels": [],
@@ -3733,7 +4055,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 96
+            "y": 109
           }
         },
         {
@@ -3807,7 +4129,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 0,
-            "y": 88
+            "y": 101
           }
         },
         {
@@ -3909,7 +4231,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 12,
-            "y": 96
+            "y": 109
           }
         },
         {
@@ -4012,7 +4334,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 104
+            "y": 117
           }
         },
         {
@@ -4118,7 +4440,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 104
+            "y": 117
           }
         },
         {
@@ -4192,7 +4514,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 6,
-            "y": 88
+            "y": 101
           }
         },
         {
@@ -4264,7 +4586,7 @@ spec:
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 84
+            "y": 97
           }
         },
         {
@@ -4273,7 +4595,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 112
+            "y": 125
           },
           "id": 209,
           "panels": [],
@@ -4325,7 +4647,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 0,
-            "y": 113
+            "y": 126
           }
         },
         {
@@ -4373,7 +4695,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 4,
-            "y": 113
+            "y": 126
           }
         },
         {
@@ -4422,7 +4744,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 8,
-            "y": 113
+            "y": 126
           }
         },
         {
@@ -4471,7 +4793,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 12,
-            "y": 113
+            "y": 126
           }
         },
         {
@@ -4523,7 +4845,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 16,
-            "y": 113
+            "y": 126
           }
         },
         {
@@ -4576,7 +4898,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 117
+            "y": 130
           }
         },
         {
@@ -4635,7 +4957,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 117
+            "y": 130
           }
         },
         {
@@ -4688,7 +5010,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 125
+            "y": 138
           }
         },
         {
@@ -4747,7 +5069,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 125
+            "y": 138
           }
         },
         {
@@ -4832,7 +5154,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 133
+            "y": 146
           }
         },
         {
@@ -4895,7 +5217,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 133
+            "y": 146
           }
         },
         {
@@ -4904,7 +5226,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 141
+            "y": 154
           },
           "id": 222,
           "panels": [],
@@ -4930,7 +5252,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 0,
-            "y": 142
+            "y": 155
           }
         },
         {
@@ -4968,7 +5290,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 6,
-            "y": 142
+            "y": 155
           }
         },
         {
@@ -5009,7 +5331,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 12,
-            "y": 142
+            "y": 155
           }
         },
         {
@@ -5030,7 +5352,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 18,
-            "y": 142
+            "y": 155
           }
         },
         {
@@ -5052,7 +5374,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 146
+            "y": 159
           }
         },
         {
@@ -5084,7 +5406,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 146
+            "y": 159
           }
         },
         {
@@ -5111,7 +5433,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 146
+            "y": 159
           }
         }
       ],
@@ -5163,5 +5485,5 @@ spec:
       "timezone": "browser",
       "title": "Homelab Overview",
       "uid": "homelab-overview-v3",
-      "version": 18
+      "version": 19
     }
