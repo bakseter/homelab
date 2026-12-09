@@ -136,6 +136,7 @@ gateway:
             - tag_name: logs.bakseter.net/scrape
               key: logs.bakseter.net/scrape
               from: pod
+
       transform/service_name:
         error_mode: ignore
         log_statements:
@@ -145,17 +146,16 @@ gateway:
               - set(attributes["service.name"], attributes["k8s.statefulset.name"]) where attributes["k8s.statefulset.name"] != nil and (attributes["service.name"] == nil or attributes["service.name"] == "unknown_service")
               - set(attributes["service.name"], attributes["k8s.daemonset.name"]) where attributes["k8s.daemonset.name"] != nil and (attributes["service.name"] == nil or attributes["service.name"] == "unknown_service")
               - set(attributes["service.name"], attributes["k8s.pod.name"]) where attributes["k8s.pod.name"] != nil and (attributes["service.name"] == nil or attributes["service.name"] == "unknown_service")
-      # Extract a normalized severity attribute from common log-body fields so Loki can index it
-      # (loki values.yaml maps resource attribute "severity" as an index_label).
+
       transform/severity:
         error_mode: ignore
         log_statements:
-          - context: log
+          - context: resource
             statements:
-              - set(attributes["severity"], ToLower(attributes["level"])) where attributes["level"] != nil
-              - set(attributes["severity"], "error") where IsMatch(body, "(?i)(error|fatal|panic|exception)") and attributes["severity"] == nil
-              - set(attributes["severity"], "warn") where IsMatch(body, "(?i)(warn)") and attributes["severity"] == nil
+              - set(attributes["severity"], "error") where IsMatch(log.attributes["level"], "(?i)(error|fatal|panic)") or IsMatch(log.body, "(?i)(error|fatal|panic|exception)")
+              - set(attributes["severity"], "warn") where attributes["severity"] == nil and (IsMatch(log.attributes["level"], "(?i)warn") or IsMatch(log.body, "(?i)\\bwarn"))
               - set(attributes["severity"], "info") where attributes["severity"] == nil
+
       resource:
         attributes:
           - key: k8s.cluster.name
