@@ -190,6 +190,14 @@ spec:
             - port: '8080'
               protocol: TCP
 
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: alertmanager
+      toPorts:
+        - ports:
+            - port: '9094'
+              protocol: TCP
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -208,6 +216,14 @@ spec:
       toPorts:
         - ports:
             - port: '443'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: alertmanager
+      toPorts:
+        - ports:
+            - port: '9094'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2

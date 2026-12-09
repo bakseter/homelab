@@ -81,6 +81,10 @@ loki:
                 - deployment.environment.name
                 - k8s.namespace.name
                 - k8s.cluster.name
+            # severity extracted from log body by the OTel gateway transform processor
+            - action: index_label
+              attributes:
+                - severity
 
     ruler:
       enable_api: true

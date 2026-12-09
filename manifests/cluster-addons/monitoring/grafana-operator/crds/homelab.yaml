@@ -2307,6 +2307,288 @@ spec:
             "x": 0,
             "y": 33
           },
+          "id": 261,
+          "panels": [],
+          "title": "Public Site SLOs (probe-based, 99% / 28d)",
+          "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 0.99
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.999
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 4,
+            "x": 0,
+            "y": 34
+          },
+          "id": 257,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"http\", instance=\"authentik\"}[28d])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "authentik 28d avail (SLO 99%)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 0.99
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.999
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 4,
+            "x": 4,
+            "y": 34
+          },
+          "id": 258,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"http\", instance=\"bakseter\"}[28d])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "bakseter 28d avail (SLO 99%)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 0.99
+                  },
+                  {
+                    "color": "green",
+                    "value": 0.999
+                  }
+                ]
+              },
+              "unit": "percent"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 4,
+            "x": 8,
+            "y": 34
+          },
+          "id": 259,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"http\", instance=\"mandagsmiddag\"}[28d])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "mandagsmiddag 28d avail (SLO 99%)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "unit": "percentunit",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 0.99
+                  }
+                ]
+              },
+              "min": 0,
+              "max": 1
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 34
+          },
+          "id": 260,
+          "options": {
+            "legend": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "avg_over_time(probe_success{job=\"http\"}[$__interval])",
+              "legendFormat": "{{instance}}",
+              "refId": "A"
+            }
+          ],
+          "title": "Public site availability (rolling)",
+          "type": "timeseries"
+        },
+        {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 43
+          },
           "id": 110,
           "panels": [],
           "title": "ArgoCD App Health",
@@ -2395,7 +2677,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 6,
-            "y": 34
+            "y": 44
           },
           "id": 200,
           "options": {
@@ -2488,7 +2770,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 0,
-            "y": 34
+            "y": 44
           },
           "id": 19,
           "options": {
@@ -2632,7 +2914,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 18,
-            "y": 34
+            "y": 44
           },
           "id": 32,
           "options": {
@@ -2693,7 +2975,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 41
+            "y": 51
           },
           "id": 101,
           "panels": [],
@@ -2737,7 +3019,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 12,
-            "y": 42
+            "y": 52
           },
           "id": 240,
           "options": {
@@ -2806,7 +3088,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 18,
-            "y": 42
+            "y": 52
           },
           "id": 241,
           "options": {
@@ -2876,7 +3158,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 0,
-            "y": 42
+            "y": 52
           },
           "id": 10,
           "options": {
@@ -2954,7 +3236,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 6,
-            "y": 42
+            "y": 52
           },
           "id": 11,
           "options": {
@@ -3000,7 +3282,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 48
+            "y": 58
           },
           "id": 102,
           "panels": [],
@@ -3046,7 +3328,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 49
+            "y": 59
           },
           "id": 14,
           "options": {
@@ -3092,7 +3374,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 56
+            "y": 66
           },
           "id": 104,
           "panels": [],
@@ -3141,7 +3423,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 57
+            "y": 67
           },
           "id": 21,
           "options": {
@@ -3188,7 +3470,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 65
+            "y": 75
           },
           "id": 105,
           "panels": [],
@@ -3262,7 +3544,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 66
+            "y": 76
           },
           "id": 24,
           "options": {
@@ -3308,7 +3590,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 66
+            "y": 76
           },
           "id": 25,
           "options": {
@@ -3341,7 +3623,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 73
+            "y": 83
           },
           "id": 201,
           "panels": [],
@@ -3451,7 +3733,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 86
+            "y": 96
           }
         },
         {
@@ -3525,7 +3807,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 0,
-            "y": 78
+            "y": 88
           }
         },
         {
@@ -3627,7 +3909,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 12,
-            "y": 86
+            "y": 96
           }
         },
         {
@@ -3730,7 +4012,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 94
+            "y": 104
           }
         },
         {
@@ -3836,7 +4118,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 94
+            "y": 104
           }
         },
         {
@@ -3910,7 +4192,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 6,
-            "y": 78
+            "y": 88
           }
         },
         {
@@ -3982,7 +4264,7 @@ spec:
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 74
+            "y": 84
           }
         },
         {
@@ -3991,7 +4273,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 102
+            "y": 112
           },
           "id": 209,
           "panels": [],
@@ -4043,7 +4325,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 0,
-            "y": 103
+            "y": 113
           }
         },
         {
@@ -4091,7 +4373,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 4,
-            "y": 103
+            "y": 113
           }
         },
         {
@@ -4140,7 +4422,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 8,
-            "y": 103
+            "y": 113
           }
         },
         {
@@ -4189,7 +4471,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 12,
-            "y": 103
+            "y": 113
           }
         },
         {
@@ -4241,7 +4523,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 16,
-            "y": 103
+            "y": 113
           }
         },
         {
@@ -4294,7 +4576,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 107
+            "y": 117
           }
         },
         {
@@ -4353,7 +4635,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 107
+            "y": 117
           }
         },
         {
@@ -4406,7 +4688,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 115
+            "y": 125
           }
         },
         {
@@ -4465,7 +4747,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 115
+            "y": 125
           }
         },
         {
@@ -4550,7 +4832,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 123
+            "y": 133
           }
         },
         {
@@ -4613,7 +4895,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 123
+            "y": 133
           }
         },
         {
@@ -4622,7 +4904,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 131
+            "y": 141
           },
           "id": 222,
           "panels": [],
@@ -4648,7 +4930,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 0,
-            "y": 132
+            "y": 142
           }
         },
         {
@@ -4686,7 +4968,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 6,
-            "y": 132
+            "y": 142
           }
         },
         {
@@ -4727,7 +5009,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 12,
-            "y": 132
+            "y": 142
           }
         },
         {
@@ -4748,7 +5030,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 18,
-            "y": 132
+            "y": 142
           }
         },
         {
@@ -4770,7 +5052,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 136
+            "y": 146
           }
         },
         {
@@ -4802,7 +5084,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 136
+            "y": 146
           }
         },
         {
@@ -4829,7 +5111,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 136
+            "y": 146
           }
         }
       ],
@@ -4881,5 +5163,5 @@ spec:
       "timezone": "browser",
       "title": "Homelab Overview",
       "uid": "homelab-overview-v3",
-      "version": 17
+      "version": 18
     }
