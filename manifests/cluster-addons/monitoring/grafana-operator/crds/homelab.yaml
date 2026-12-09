@@ -37,7 +37,7 @@ spec:
           }
         ]
       },
-      "description": "Homelab single-pane-of-glass: cluster gauges, firing-alert table, Argo CD health, per-node CPU/mem by hostname, PVC usage, service uptime, TLS expiry, log error rate, plus collapsed sections for Proxmox hardware, iperf3 mesh, and the Cloudflared tunnel.",
+      "description": "Homelab single-pane-of-glass: health KPIs (nodes, pressure, pending pods, probes, certs, hubble drops, version skew), cluster gauges, firing-alert table, Argo CD health, per-node CPU/mem/disk by hostname, PVC usage, service uptime, TLS expiry, log error rate, plus collapsed sections for Proxmox hardware, iperf3 mesh, and the Cloudflared tunnel.",
       "editable": true,
       "fiscalYearStartMonth": 0,
       "graphTooltip": 1,
@@ -189,6 +189,563 @@ spec:
           "panels": [],
           "title": "Cluster Overview",
           "type": "row"
+        },
+        {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 7
+          },
+          "id": 231,
+          "panels": [],
+          "title": "Health",
+          "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 6
+                  },
+                  {
+                    "color": "green",
+                    "value": 8
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 0,
+            "y": 8
+          },
+          "id": 232,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(kube_node_status_condition{condition=\"Ready\", status=\"true\"} == 1) or vector(0)",
+              "legendFormat": "{{value}} / 8",
+              "refId": "A"
+            }
+          ],
+          "title": "Nodes Ready",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 4,
+            "y": 8
+          },
+          "id": 233,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(kube_node_status_condition{status=\"true\", condition=~\"MemoryPressure|DiskPressure|PIDPressure\"} == 1) or vector(0)",
+              "legendFormat": "active",
+              "refId": "A"
+            }
+          ],
+          "title": "Pressure Conditions",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 8,
+            "y": 8
+          },
+          "id": 234,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum(kube_pod_status_phase{phase=\"Pending\"} == 1) or vector(0)",
+              "legendFormat": "pods",
+              "refId": "A"
+            }
+          ],
+          "title": "Pending Pods",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 12,
+            "y": 8
+          },
+          "id": 235,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(probe_success{job=\"internal\"} == 0) or vector(0)",
+              "legendFormat": "of ",
+              "refId": "A"
+            }
+          ],
+          "title": "Probes Down (internal)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 16,
+            "y": 8
+          },
+          "id": 236,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(probe_success{job=\"http\"} == 0) or vector(0)",
+              "legendFormat": "of 3",
+              "refId": "A"
+            }
+          ],
+          "title": "Probes Down (pub)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 5,
+            "w": 4,
+            "x": 20,
+            "y": 8
+          },
+          "id": 237,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(certmanager_certificate_ready_status{condition=\"False\"} == 1) or vector(0)",
+              "legendFormat": "internal",
+              "refId": "A"
+            }
+          ],
+          "title": "Certs Not Ready",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 0.1
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "ops"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 0,
+            "y": 13
+          },
+          "id": 238,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum(rate(hubble_drop_total[5m])) or vector(0)",
+              "legendFormat": "flows/s",
+              "refId": "A"
+            }
+          ],
+          "title": "Hubble Drops",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "fixed"
+              },
+              "mappings": [
+                {
+                  "options": {
+                    "1": {
+                      "color": "green",
+                      "index": 0,
+                      "text": "uniform"
+                    },
+                    "2": {
+                      "color": "red",
+                      "index": 1,
+                      "text": "skew"
+                    },
+                    "3": {
+                      "color": "red",
+                      "index": 2,
+                      "text": "skew"
+                    }
+                  },
+                  "type": "value"
+                }
+              ],
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 6,
+            "x": 6,
+            "y": 13
+          },
+          "id": 239,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "textMode": "value_and_name",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(count by (kubelet_version) (kube_node_info))",
+              "legendFormat": "distinct versions",
+              "refId": "A"
+            }
+          ],
+          "title": "K8s Version Skew",
+          "type": "stat"
         },
         {
           "datasource": {
@@ -750,7 +1307,7 @@ spec:
               "refId": "G"
             },
             {
-              "expr": "count(longhorn_volume_robustness != 1) or vector(0)",
+              "expr": "count(longhorn_volume_robustness{state=\"healthy\"} != 1) or vector(0)",
               "legendFormat": "Unhealthy Volumes",
               "refId": "H"
             }
@@ -764,7 +1321,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 7
+            "y": 18
           },
           "id": 110,
           "panels": [],
@@ -854,7 +1411,7 @@ spec:
             "h": 8,
             "w": 11,
             "x": 5,
-            "y": 8
+            "y": 19
           },
           "id": 200,
           "options": {
@@ -947,7 +1504,7 @@ spec:
             "h": 8,
             "w": 5,
             "x": 0,
-            "y": 8
+            "y": 19
           },
           "id": 19,
           "options": {
@@ -1091,7 +1648,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 8
+            "y": 19
           },
           "id": 32,
           "options": {
@@ -1152,12 +1709,150 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 16
+            "y": 27
           },
           "id": 101,
           "panels": [],
           "title": "Node Resources",
           "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "max": 100,
+              "min": 0,
+              "unit": "percent",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 70
+                  },
+                  {
+                    "color": "red",
+                    "value": 90
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 6,
+            "w": 12,
+            "x": 0,
+            "y": 34
+          },
+          "id": 240,
+          "options": {
+            "displayMode": "gradient",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "namePlacement": "auto",
+            "text": {}
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/var\"}/node_filesystem_size_bytes{mountpoint=\"/var\"}) * on(instance) group_left(nodename) node_uname_info",
+              "legendFormat": "{{ nodename }}",
+              "refId": "A"
+            }
+          ],
+          "title": "/var disk usage",
+          "type": "bargauge"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "max": 100,
+              "min": 0,
+              "unit": "percent",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "orange",
+                    "value": 70
+                  },
+                  {
+                    "color": "red",
+                    "value": 90
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 6,
+            "w": 12,
+            "x": 12,
+            "y": 34
+          },
+          "id": 241,
+          "options": {
+            "displayMode": "gradient",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showUnfilled": true,
+            "namePlacement": "auto",
+            "text": {}
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "100 * (1 - node_filesystem_avail_bytes{mountpoint=\"/var/mnt/longhorn\"}/node_filesystem_size_bytes{mountpoint=\"/var/mnt/longhorn\"}) * on(instance) group_left(nodename) node_uname_info",
+              "legendFormat": "{{ nodename }}",
+              "refId": "A"
+            }
+          ],
+          "title": "Longhorn mount disk usage",
+          "type": "bargauge"
         },
         {
           "datasource": {
@@ -1197,7 +1892,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 0,
-            "y": 17
+            "y": 28
           },
           "id": 10,
           "options": {
@@ -1275,7 +1970,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 6,
-            "y": 17
+            "y": 28
           },
           "id": 11,
           "options": {
@@ -1384,7 +2079,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 12,
-            "y": 17
+            "y": 28
           },
           "id": 12,
           "options": {
@@ -1483,7 +2178,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 18,
-            "y": 17
+            "y": 28
           },
           "id": 13,
           "options": {
@@ -1519,7 +2214,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 23
+            "y": 40
           },
           "id": 102,
           "panels": [],
@@ -1565,7 +2260,7 @@ spec:
             "h": 8,
             "w": 10,
             "x": 0,
-            "y": 24
+            "y": 41
           },
           "id": 14,
           "options": {
@@ -1671,7 +2366,7 @@ spec:
             "h": 8,
             "w": 7,
             "x": 10,
-            "y": 24
+            "y": 41
           },
           "id": 17,
           "options": {
@@ -1772,7 +2467,7 @@ spec:
             "h": 8,
             "w": 7,
             "x": 17,
-            "y": 24
+            "y": 41
           },
           "id": 31,
           "options": {
@@ -1812,7 +2507,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 32
+            "y": 49
           },
           "id": 104,
           "panels": [],
@@ -1867,7 +2562,7 @@ spec:
             "h": 5,
             "w": 6,
             "x": 0,
-            "y": 33
+            "y": 50
           },
           "id": 20,
           "options": {
@@ -1952,7 +2647,7 @@ spec:
             "h": 5,
             "w": 6,
             "x": 6,
-            "y": 33
+            "y": 50
           },
           "id": 33,
           "options": {
@@ -2038,7 +2733,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 0,
-            "y": 38
+            "y": 55
           },
           "id": 40,
           "options": {
@@ -2126,7 +2821,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 6,
-            "y": 38
+            "y": 55
           },
           "id": 41,
           "options": {
@@ -2209,7 +2904,7 @@ spec:
             "h": 11,
             "w": 6,
             "x": 12,
-            "y": 33
+            "y": 50
           },
           "id": 21,
           "options": {
@@ -2345,7 +3040,7 @@ spec:
             "h": 11,
             "w": 6,
             "x": 18,
-            "y": 33
+            "y": 50
           },
           "id": 22,
           "options": {
@@ -2383,7 +3078,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 44
+            "y": 61
           },
           "id": 105,
           "panels": [],
@@ -2457,7 +3152,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 45
+            "y": 62
           },
           "id": 23,
           "options": {
@@ -2557,7 +3252,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 45
+            "y": 62
           },
           "id": 24,
           "options": {
@@ -2603,7 +3298,7 @@ spec:
             "h": 10,
             "w": 24,
             "x": 0,
-            "y": 52
+            "y": 69
           },
           "id": 25,
           "options": {
@@ -2636,7 +3331,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 62
+            "y": 79
           },
           "id": 201,
           "panels": [],
@@ -2746,7 +3441,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 63
+            "y": 90
           }
         },
         {
@@ -2820,7 +3515,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 12,
-            "y": 63
+            "y": 90
           }
         },
         {
@@ -2922,7 +3617,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 18,
-            "y": 63
+            "y": 90
           }
         },
         {
@@ -3025,7 +3720,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 71
+            "y": 98
           }
         },
         {
@@ -3131,7 +3826,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 71
+            "y": 98
           }
         },
         {
@@ -3205,7 +3900,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 71
+            "y": 98
           }
         },
         {
@@ -3277,7 +3972,7 @@ spec:
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 79
+            "y": 107
           }
         },
         {
@@ -3286,7 +3981,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 83
+            "y": 100
           },
           "id": 209,
           "panels": [],
@@ -3338,7 +4033,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 0,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3386,7 +4081,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 4,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3435,7 +4130,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 8,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3484,7 +4179,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 12,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3540,7 +4235,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 16,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3592,7 +4287,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 20,
-            "y": 84
+            "y": 112
           }
         },
         {
@@ -3645,7 +4340,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 88
+            "y": 116
           }
         },
         {
@@ -3704,7 +4399,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 88
+            "y": 116
           }
         },
         {
@@ -3757,7 +4452,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 96
+            "y": 124
           }
         },
         {
@@ -3816,7 +4511,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 96
+            "y": 124
           }
         },
         {
@@ -3901,7 +4596,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 104
+            "y": 132
           }
         },
         {
@@ -3964,7 +4659,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 104
+            "y": 132
           }
         },
         {
@@ -3973,7 +4668,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 112
+            "y": 129
           },
           "id": 222,
           "panels": [],
@@ -3999,7 +4694,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 0,
-            "y": 113
+            "y": 141
           }
         },
         {
@@ -4037,7 +4732,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 6,
-            "y": 113
+            "y": 141
           }
         },
         {
@@ -4078,7 +4773,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 12,
-            "y": 113
+            "y": 141
           }
         },
         {
@@ -4099,7 +4794,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 18,
-            "y": 113
+            "y": 141
           }
         },
         {
@@ -4121,7 +4816,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 117
+            "y": 145
           }
         },
         {
@@ -4153,7 +4848,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 117
+            "y": 145
           }
         },
         {
@@ -4180,7 +4875,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 117
+            "y": 145
           }
         }
       ],
@@ -4232,5 +4927,5 @@ spec:
       "timezone": "browser",
       "title": "Homelab Overview",
       "uid": "homelab-overview-v3",
-      "version": 6
+      "version": 7
     }
