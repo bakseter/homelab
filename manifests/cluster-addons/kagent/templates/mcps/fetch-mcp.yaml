@@ -8,6 +8,7 @@ spec:
   url: http://mcp-gateway.agentgateway-system.svc.cluster.local:8104/mcp
   protocol: STREAMABLE_HTTP
 ---
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: fetch-mcp
