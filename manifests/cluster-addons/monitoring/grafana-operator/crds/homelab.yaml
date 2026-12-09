@@ -93,7 +93,7 @@ spec:
         },
         {
           "title": "K8s Cluster",
-          "url": "/d/cluster-total?orgId=1",
+          "url": "/d/rp3ytja9lXo3NgvaRsmI0GxIlXv8FcmzxrTUXt9XLKsX?orgId=1",
           "asDropdown": false,
           "icon": "external link",
           "includeVars": false,
@@ -105,7 +105,7 @@ spec:
         },
         {
           "title": "K8s Nodes",
-          "url": "/d/nodes?orgId=1",
+          "url": "/d/ieYh7RxoXoDlQuFfH7dJ51JStXHXLKMSgxwDI0TByFIX?orgId=1",
           "asDropdown": false,
           "icon": "external link",
           "includeVars": false,
@@ -117,7 +117,7 @@ spec:
         },
         {
           "title": "K8s Pods",
-          "url": "/d/pod-total?orgId=1",
+          "url": "/d/Ms7h1qWafjKl7asb2EpdlYe72DQ4dk9RLVtjco0HWeUX?orgId=1",
           "asDropdown": false,
           "icon": "external link",
           "includeVars": false,
@@ -129,7 +129,7 @@ spec:
         },
         {
           "title": "Loki Operational",
-          "url": "/d/operational?orgId=1",
+          "url": "/d/jbKHktxUO9StZs5Oc7QlDhWXWcT0QTGO8QsT3kxwKkgX?orgId=1",
           "asDropdown": false,
           "icon": "external link",
           "includeVars": false,
@@ -174,6 +174,18 @@ spec:
           "tooltip": "",
           "type": "link",
           "url": "/d/N6nmC4t3SAgmXXiWSyuzbZfxSmr7yXXPX3GJiT0VMH8X?orgId=1"
+        },
+        {
+          "asDropdown": false,
+          "icon": "external link",
+          "includeVars": false,
+          "keepTime": true,
+          "tags": [],
+          "targetBlank": false,
+          "title": "Prometheus metrics",
+          "tooltip": "",
+          "type": "link",
+          "url": "/d/qYSbNQgRn3nCSXuABiLuOGIaJXhRHKyzJLW1UBEXGRsX?orgId=1"
         }
       ],
       "panels": [
@@ -266,7 +278,7 @@ spec:
                 "uid": "${datasource}"
               },
               "expr": "count(kube_node_status_condition{condition=\"Ready\", status=\"true\"} == 1) or vector(0)",
-              "legendFormat": "{{value}} / 8",
+              "legendFormat": "ready",
               "refId": "A"
             }
           ],
@@ -4861,12 +4873,12 @@ spec:
           "targets": [
             {
               "expr": "sum(quic_client_latest_rtt{}) by (job)",
-              "legendFormat": "conn {{conn_index}}",
+              "legendFormat": "conn {{instance}}",
               "datasource": "prometheus"
             },
             {
               "expr": "sum(quic_client_smoothed_rtt{}) by (job)",
-              "legendFormat": "smoothed {{conn_index}}",
+              "legendFormat": "smoothed {{instance}}",
               "datasource": "prometheus"
             }
           ],
@@ -4927,5 +4939,5 @@ spec:
       "timezone": "browser",
       "title": "Homelab Overview",
       "uid": "homelab-overview-v3",
-      "version": 7
+      "version": 9
     }
