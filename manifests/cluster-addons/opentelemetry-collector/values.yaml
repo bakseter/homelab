@@ -150,11 +150,11 @@ gateway:
       transform/severity:
         error_mode: ignore
         log_statements:
-          - context: resource
+          - context: log
             statements:
-              - set(attributes["severity"], "error") where IsMatch(log.attributes["level"], "(?i)(error|fatal|panic)") or IsMatch(log.body, "(?i)(error|fatal|panic|exception)")
-              - set(attributes["severity"], "warn") where attributes["severity"] == nil and (IsMatch(log.attributes["level"], "(?i)warn") or IsMatch(log.body, "(?i)\\bwarn"))
-              - set(attributes["severity"], "info") where attributes["severity"] == nil
+              - set(resource.attributes["severity"], "error") where IsMatch(attributes["level"], "(?i)(error|fatal|panic)") or IsMatch(body, "(?i)(error|fatal|panic|exception)")
+              - set(resource.attributes["severity"], "warn") where resource.attributes["severity"] == nil and (IsMatch(attributes["level"], "(?i)warn") or IsMatch(body, "(?i)\\bwarn"))
+              - set(resource.attributes["severity"], "info") where resource.attributes["severity"] == nil
 
       resource:
         attributes:
