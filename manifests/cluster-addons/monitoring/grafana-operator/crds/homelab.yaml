@@ -37,7 +37,7 @@ spec:
           }
         ]
       },
-      "description": "Slimmed homelab single-pane-of-glass: Health KPIs, Key Services (probe table + tier-1 golden signals: ArgoCD health, ingress 5xx, immich jobs, Longhorn last-backup age/target, hubble policy drops), cluster gauges, firing alerts, per-node CPU/mem/disk, PVC usage, TLS expiry, log errors; collapsed Proxmox/iperf3/Cloudflared sections.",
+      "description": "Slimmed homelab single-pane-of-glass: Health KPIs, Key Services (probe table + tier-1 golden signals: ArgoCD health, ingress 5xx, immich jobs, Longhorn last-backup age/target, hubble policy drops), cluster gauges, firing alerts, per-node CPU/mem/disk, PVC usage, TLS expiry, log errors; collapsed Proxmox/iperf3/Cloudflared sections. Service RED table from Tempo span-metrics covers eBPF-instrumented apps (incl. media stack).",
       "editable": true,
       "fiscalYearStartMonth": 0,
       "graphTooltip": 1,
@@ -227,6 +227,361 @@ spec:
           "panels": [],
           "title": "Key Services",
           "type": "row"
+        },
+        {
+          "collapsed": false,
+          "gridPos": {
+            "h": 1,
+            "w": 24,
+            "x": 0,
+            "y": 23
+          },
+          "id": 255,
+          "panels": [],
+          "title": "Service RED (traced apps)",
+          "type": "row"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 5,
+            "x": 0,
+            "y": 24
+          },
+          "id": 253,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "count(sum by (service) (rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\", status_code=\"STATUS_CODE_ERROR\"}[5m])) > 0.01) or vector(0)",
+              "refId": "A"
+            }
+          ],
+          "title": "Services w/ Errors",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              },
+              "unit": "reqps"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 4,
+            "w": 5,
+            "x": 5,
+            "y": 24
+          },
+          "id": 254,
+          "options": {
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum(rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[5m])) or vector(0)",
+              "refId": "A"
+            }
+          ],
+          "title": "Ingress req/s (traced)",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "fieldConfig": {
+            "defaults": {
+              "custom": {
+                "align": "auto",
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "errors/s"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "ops"
+                  },
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "green",
+                          "value": 0
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 0.01
+                        },
+                        {
+                          "color": "red",
+                          "value": 0.1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "err %"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "percent"
+                  },
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "green",
+                          "value": 0
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 1
+                        },
+                        {
+                          "color": "red",
+                          "value": 5
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "latency"
+                },
+                "properties": [
+                  {
+                    "id": "unit",
+                    "value": "s"
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 14,
+            "x": 10,
+            "y": 24
+          },
+          "id": 252,
+          "options": {
+            "cellHeight": "sm",
+            "footer": {
+              "countRows": true,
+              "fields": "",
+              "reducer": [
+                "count"
+              ],
+              "show": true
+            },
+            "showHeader": true,
+            "sortBy": [
+              {
+                "desc": true,
+                "displayName": "err %"
+              }
+            ]
+          },
+          "pluginVersion": "12.3.3",
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum by (service, k8s_namespace_name) (rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[5m]))",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "__name__",
+              "refId": "A"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum by (service) (rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\", status_code=\"STATUS_CODE_ERROR\"}[5m]))",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "errors/s",
+              "refId": "B"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "100 * (sum by (service) (rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\", status_code=\"STATUS_CODE_ERROR\"}[5m]))) / (sum by (service) (rate(traces_spanmetrics_calls_total{span_kind=\"SPAN_KIND_SERVER\"}[5m])))",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "err %",
+              "refId": "C"
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
+              "expr": "sum by (service) (rate(traces_spanmetrics_latency_sum[5m])) / sum by (service) (rate(traces_spanmetrics_latency_count[5m]))",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "latency",
+              "refId": "D"
+            }
+          ],
+          "title": "Service RED (traces, 5m)",
+          "type": "table",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "__name__": true,
+                  "Time": true,
+                  "instance": true,
+                  "job": true,
+                  "__metrics_gen_instance": true
+                },
+                "indexByName": {
+                  "service": 0,
+                  "k8s_namespace_name": 1,
+                  "Value #A": 2,
+                  "errors/s": 3,
+                  "err %": 4,
+                  "latency": 5
+                },
+                "renameByName": {
+                  "service": "service",
+                  "k8s_namespace_name": "ns",
+                  "Value #A": "req/s",
+                  "errors/s": "errors/s",
+                  "err %": "err %",
+                  "latency": "latency"
+                }
+              }
+            }
+          ]
         },
         {
           "datasource": {
@@ -824,7 +1179,7 @@ spec:
                 "type": "prometheus",
                 "uid": "${datasource}"
               },
-              "expr": "max(longhorn_backup_target_status{condition=\"available\"}) or vector(0)",
+              "expr": "1 - max(longhorn_backup_target_status{condition=\"unavailable\"})",
               "legendFormat": "",
               "refId": "A"
             }
@@ -1950,7 +2305,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 23
+            "y": 33
           },
           "id": 110,
           "panels": [],
@@ -2040,7 +2395,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 6,
-            "y": 24
+            "y": 34
           },
           "id": 200,
           "options": {
@@ -2133,7 +2488,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 0,
-            "y": 24
+            "y": 34
           },
           "id": 19,
           "options": {
@@ -2277,7 +2632,7 @@ spec:
             "h": 7,
             "w": 6,
             "x": 18,
-            "y": 24
+            "y": 34
           },
           "id": 32,
           "options": {
@@ -2338,7 +2693,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 31
+            "y": 41
           },
           "id": 101,
           "panels": [],
@@ -2382,7 +2737,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 12,
-            "y": 32
+            "y": 42
           },
           "id": 240,
           "options": {
@@ -2451,7 +2806,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 18,
-            "y": 32
+            "y": 42
           },
           "id": 241,
           "options": {
@@ -2521,7 +2876,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 0,
-            "y": 32
+            "y": 42
           },
           "id": 10,
           "options": {
@@ -2599,7 +2954,7 @@ spec:
             "h": 6,
             "w": 6,
             "x": 6,
-            "y": 32
+            "y": 42
           },
           "id": 11,
           "options": {
@@ -2645,7 +3000,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 38
+            "y": 48
           },
           "id": 102,
           "panels": [],
@@ -2691,7 +3046,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 39
+            "y": 49
           },
           "id": 14,
           "options": {
@@ -2737,7 +3092,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 46
+            "y": 56
           },
           "id": 104,
           "panels": [],
@@ -2786,7 +3141,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 47
+            "y": 57
           },
           "id": 21,
           "options": {
@@ -2833,7 +3188,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 55
+            "y": 65
           },
           "id": 105,
           "panels": [],
@@ -2907,7 +3262,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 56
+            "y": 66
           },
           "id": 24,
           "options": {
@@ -2926,7 +3281,7 @@ spec:
           "pluginVersion": "12.3.3",
           "targets": [
             {
-              "legendFormat": "{{ namespace }}",
+              "legendFormat": "{{ k8s_namespace_name }}",
               "refId": "A",
               "instant": false,
               "datasource": {
@@ -2934,7 +3289,7 @@ spec:
                 "uid": "${loki_datasource}"
               },
               "maxLines": 1000,
-              "query": "{namespace=~\".+\", namespace!~\"kube-system|monitoring\"} |~ `(?i)(error|fatal|panic|exception)`"
+              "query": "sum by (k8s_namespace_name) (count_over_time({k8s_namespace_name=~\".+\", k8s_namespace_name!~\"kube-system|monitoring\"} |~ `(?i)(error|fatal|panic|exception)`[5m]))"
             }
           ],
           "title": "Error Rate by Namespace",
@@ -2953,7 +3308,7 @@ spec:
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 56
+            "y": 66
           },
           "id": 25,
           "options": {
@@ -2971,7 +3326,7 @@ spec:
           "pluginVersion": "12.3.3",
           "targets": [
             {
-              "expr": "{namespace=~\".+\", namespace!~\"kube-system|monitoring\"} |~ `(?i)(error|fatal|panic|exception|warn)`",
+              "expr": "{k8s_namespace_name=~\".+\", k8s_namespace_name!~\"kube-system|monitoring\"} |~ `(?i)(error|fatal|panic|exception|warn)`",
               "legendFormat": "",
               "maxLines": 100,
               "refId": "A"
@@ -2986,7 +3341,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 63
+            "y": 73
           },
           "id": 201,
           "panels": [],
@@ -3096,7 +3451,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 76
+            "y": 86
           }
         },
         {
@@ -3170,7 +3525,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 0,
-            "y": 68
+            "y": 78
           }
         },
         {
@@ -3272,7 +3627,7 @@ spec:
             "h": 8,
             "w": 6,
             "x": 12,
-            "y": 76
+            "y": 86
           }
         },
         {
@@ -3375,7 +3730,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 84
+            "y": 94
           }
         },
         {
@@ -3481,7 +3836,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 84
+            "y": 94
           }
         },
         {
@@ -3555,7 +3910,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 6,
-            "y": 68
+            "y": 78
           }
         },
         {
@@ -3627,7 +3982,7 @@ spec:
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 64
+            "y": 74
           }
         },
         {
@@ -3636,7 +3991,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 92
+            "y": 102
           },
           "id": 209,
           "panels": [],
@@ -3688,7 +4043,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 0,
-            "y": 93
+            "y": 103
           }
         },
         {
@@ -3736,7 +4091,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 4,
-            "y": 93
+            "y": 103
           }
         },
         {
@@ -3785,7 +4140,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 8,
-            "y": 93
+            "y": 103
           }
         },
         {
@@ -3834,7 +4189,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 12,
-            "y": 93
+            "y": 103
           }
         },
         {
@@ -3886,7 +4241,7 @@ spec:
             "h": 4,
             "w": 4,
             "x": 16,
-            "y": 93
+            "y": 103
           }
         },
         {
@@ -3939,7 +4294,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 97
+            "y": 107
           }
         },
         {
@@ -3998,7 +4353,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 97
+            "y": 107
           }
         },
         {
@@ -4051,7 +4406,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 105
+            "y": 115
           }
         },
         {
@@ -4110,7 +4465,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 105
+            "y": 115
           }
         },
         {
@@ -4195,7 +4550,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 0,
-            "y": 113
+            "y": 123
           }
         },
         {
@@ -4258,7 +4613,7 @@ spec:
             "h": 8,
             "w": 12,
             "x": 12,
-            "y": 113
+            "y": 123
           }
         },
         {
@@ -4267,7 +4622,7 @@ spec:
             "h": 1,
             "w": 24,
             "x": 0,
-            "y": 121
+            "y": 131
           },
           "id": 222,
           "panels": [],
@@ -4293,7 +4648,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 0,
-            "y": 122
+            "y": 132
           }
         },
         {
@@ -4331,7 +4686,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 6,
-            "y": 122
+            "y": 132
           }
         },
         {
@@ -4372,7 +4727,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 12,
-            "y": 122
+            "y": 132
           }
         },
         {
@@ -4393,7 +4748,7 @@ spec:
             "h": 4,
             "w": 6,
             "x": 18,
-            "y": 122
+            "y": 132
           }
         },
         {
@@ -4415,7 +4770,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 0,
-            "y": 126
+            "y": 136
           }
         },
         {
@@ -4447,7 +4802,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 8,
-            "y": 126
+            "y": 136
           }
         },
         {
@@ -4474,7 +4829,7 @@ spec:
             "h": 8,
             "w": 8,
             "x": 16,
-            "y": 126
+            "y": 136
           }
         }
       ],
@@ -4526,5 +4881,5 @@ spec:
       "timezone": "browser",
       "title": "Homelab Overview",
       "uid": "homelab-overview-v3",
-      "version": 12
+      "version": 17
     }
