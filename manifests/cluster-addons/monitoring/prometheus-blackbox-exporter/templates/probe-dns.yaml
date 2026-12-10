@@ -15,18 +15,18 @@ spec:
   targets:
     staticConfig:
       static:
-        # technitium
-        - dns://technitium-primary.technitium.svc.cluster.local:53
-        - dns://technitium-secondary.technitium.svc.cluster.local:53
-        - dns://technitium-tertiary.technitium.svc.cluster.local:53
+        # technitium (blackbox dns prober target = host[:port], no scheme)
+        - technitium-primary.technitium.svc.cluster.local:53
+        - technitium-secondary.technitium.svc.cluster.local:53
+        - technitium-tertiary.technitium.svc.cluster.local:53
         # control: external resolvers
-        - dns://1.1.1.1:53
-        - dns://8.8.8.8:53
+        - 1.1.1.1:53
+        - 8.8.8.8:53
       labels:
         probe_type: dns
   metricRelabelings:
     - sourceLabels: [instance]
-      regex: 'dns://([^:/]+).*'
+      regex: '([^:]+):53'
       targetLabel: instance
       replacement: '$1'
       action: replace
@@ -48,14 +48,14 @@ spec:
   targets:
     staticConfig:
       static:
-        - dns://technitium-primary.technitium.svc.cluster.local:53
-        - dns://1.1.1.1:53
-        - dns://8.8.8.8:53
+        - technitium-primary.technitium.svc.cluster.local:53
+        - 1.1.1.1:53
+        - 8.8.8.8:53
       labels:
         probe_type: dns-tcp
   metricRelabelings:
     - sourceLabels: [instance]
-      regex: 'dns://([^:/]+).*'
+      regex: '([^:]+):53'
       targetLabel: instance
       replacement: '$1'
       action: replace
