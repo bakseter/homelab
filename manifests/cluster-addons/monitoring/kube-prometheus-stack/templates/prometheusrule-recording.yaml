@@ -1,0 +1,61 @@
+# Recording rules for the hottest dashboard/alert queries.
+# Cardinality audit (prometheus_tsdb_head_series ~482k) showed apiserver
+# watch/list histogram buckets and Hubble flow metrics dominate.
+# The apiserver bucket relabel drops are already in values.yaml; these
+# pre-compute the rates the Homelab Overview panels use every refresh.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: homelab-recording
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: homelab.recording.probes
+      interval: 60s
+      rules:
+        - record: homelab:probe_success:sum
+          expr: sum(probe_success)
+        - record: homelab:probe_down:count
+          expr: count(probe_success == 0)
+        - record: homelab:probe_down:by_job
+          expr: count by (job) (probe_success == 0)
+        - record: homelab:probe_duration:p95
+          expr: quantile by (job, instance) (0.95, probe_duration_seconds)
+        - record: homelab:tls_days_left
+          expr: (probe_ssl_earliest_cert_expiry - time()) / 86400
+
+    - name: homelab.recording.ingress
+      interval: 60s
+      rules:
+        - record: homelab:envoy_rq_total:rate5m
+          expr: sum(rate(envoy_http_downstream_rq_total[5m]))
+        - record: homelab:envoy_5xx:rate5m
+          expr: sum(rate(envoy_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
+        - record: homelab:envoy_5xx_ratio
+          expr: |
+            sum(rate(envoy_http_downstream_rq_xx{envoy_response_code_class="5"}[5m]))
+            / sum(rate(envoy_http_downstream_rq_total[5m]))
+
+    - name: homelab.recording.traces
+      interval: 60s
+      rules:
+        - record: homelab:spanmetrics_server_calls:rate5m
+          expr: sum by (service, k8s_namespace_name) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER"}[5m]))
+        - record: homelab:spanmetrics_server_errors:rate5m
+          expr: sum by (service) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER", status_code="STATUS_CODE_ERROR"}[5m]))
+        - record: homelab:spanmetrics_server_latency_avg
+          expr: sum by (service) (rate(traces_spanmetrics_latency_sum[5m])) / sum by (service) (rate(traces_spanmetrics_latency_count[5m]))
+
+    - name: homelab.recording.cluster
+      interval: 60s
+      rules:
+        - record: homelab:argocd_not_healthy:count
+          expr: count(argocd_app_info{health_status!="Healthy"})
+        - record: homelab:longhorn_unhealthy_volumes:count
+          expr: count(longhorn_volume_robustness{state="healthy"} != 1)
+        - record: homelab:longhorn_last_backup_age_h
+          expr: (time() - max(longhorn_volume_last_backup_at)) / 3600
+        - record: homelab:hubble_policy_denied:rate5m
+          expr: sum(rate(hubble_drop_total{reason="POLICY_DENIED"}[5m]))

@@ -1,0 +1,154 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: homelab-kpi
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: homelab.kpi.services
+      rules:
+        - alert: ProbeDownInternal
+          expr: count(probe_success{job="internal"} == 0) > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: '{{ $value }} internal service probe(s) down'
+            description: 'Blackbox internal probes failing: {{ $labels.instance | default "see probe_success==0" }}. Probe detail: probe_success{job="internal"} == 0.'
+
+        - alert: ProbeDownPublic
+          expr: count(probe_success{job="http"} == 0) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: 'Public site probe down ({{ $value }} failing)'
+            description: 'A public https probe (authentik/bakseter.no/mandagsmiddag.no) is failing for >5m.'
+
+        - alert: ServiceSpanErrorRatioHigh
+          expr: |
+            100 * sum by (service) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER", status_code="STATUS_CODE_ERROR"}[10m]))
+            / sum by (service) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER"}[10m])) > 5
+            and sum by (service) (rate(traces_spanmetrics_calls_total{span_kind="SPAN_KIND_SERVER"}[10m])) > 0.1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Service {{ $labels.service }} error ratio {{ $value | humanizePercentage }}'
+            description: 'Server spans with STATUS_CODE_ERROR exceed 5% of traffic (>0.1 rps) for 10m (Tempo span-metrics).'
+
+    - name: homelab.kpi.cluster
+      rules:
+        - alert: NodeNotReady
+          expr: count(kube_node_status_condition{condition="Ready", status!="true"} == 1) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: 'Node(s) NotReady ({{ $value }})'
+            description: 'kube_node_status_condition{condition="Ready",status!="true"} — check kubelet/agent on the affected node.'
+
+        - alert: NodeDiskPressure
+          expr: count(kube_node_status_condition{condition="DiskPressure", status="true"} == 1) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: 'Node(s) under DiskPressure ({{ $value }})'
+            description: 'Kubelet reports DiskPressure. /var usage panel on Homelab Overview shows per-node fill.'
+
+        - alert: RootDiskFilling
+          expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/var"}/node_filesystem_size_bytes{mountpoint="/var"}) > 85
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Node {{ $labels.nodename | default $labels.instance }} /var at {{ $value | humanizePercentage }}'
+            description: 'Root volume /var (Talos host disk) above 85% for 15m.'
+
+        - alert: PendingPodsStuck
+          expr: sum(kube_pod_status_phase{phase="Pending"} == 1) > 5
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: '{{ $value }} pods Pending for >15m'
+            description: 'More than 5 pods stuck in Pending (scheduling, PVC binding, or image pull).'
+
+        - alert: ArgoCDAppNotHealthy
+          expr: count(argocd_app_info{health_status!="Healthy"}) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: '{{ $value }} ArgoCD app(s) not Healthy'
+            description: 'argocd_app_info{health_status!="Healthy"} — see ArgoCD App Health row on Homelab Overview.'
+
+        - alert: InternalCertNotReady
+          expr: count(certmanager_certificate_ready_status{condition="False"} == 1) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: '{{ $value }} internal certificate(s) not Ready'
+            description: 'cert-manager certificates with Ready=False. Public TLS certs are covered by blackbox tls probes.'
+
+    - name: homelab.kpi.storage
+      rules:
+        - alert: LonghornUnhealthyVolumes
+          expr: count(longhorn_volume_robustness{state="healthy"} != 1) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: '{{ $value }} Longhorn volume(s) not healthy'
+            description: 'Volumes whose robustness state is not healthy — check Longhorn UI / overview stat.'
+
+        - alert: LonghornBackupStale
+          expr: (time() - max(longhorn_volume_last_backup_at)) > 86400
+          for: 1h
+          labels:
+            severity: critical
+          annotations:
+            summary: 'Newest Longhorn backup is {{ $value | humanizeDuration }} old'
+            description: 'max(longhorn_volume_last_backup_at) is more than 24h ago — verify backup target and recurring jobs.'
+
+        - alert: HubblePolicyDeniedDrops
+          expr: sum(rate(hubble_drop_total{reason="POLICY_DENIED"}[5m])) > 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Cilium dropping {{ $value | humanize }} flows/s as POLICY_DENIED'
+            description: 'hubble_drop_total{reason="POLICY_DENIED"} above 1/s — inspect CiliumNetworkPolicy coverage.'
+
+    - name: homelab.kpi.dns
+      rules:
+        - alert: TechnitiumDNSDown
+          expr: count(probe_success{job=~"dns.*", instance=~"technitium.*"} == 0) > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: 'Technitium DNS resolver(s) down ({{ $value }})'
+            description: 'Blackbox DNS probe against a technitium replica failed for 5m. Split-DNS for tailscale clients is affected.'
+
+        - alert: TechnitiumDNSSlow
+          expr: probe_dns_lookup_time_seconds{job=~"dns.*", instance=~"technitium.*"} > 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Technitium DNS latency {{ $value | humanizeDuration }} on {{ $labels.instance }}'
+            description: 'DNS query to technitium replica above 1s for 10m. Public-site http probes may fail on DNS timeout — check technitium upstreams (1.1.1.1/8.8.8.8) and blocklist fetch.'
+
+        - alert: ExternalDNSDegraded
+          expr: avg_over_time(probe_success{job="dns", instance="1.1.1.1"}[10m]) < 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'External DNS control probe failing ({{ $value | humanizePercentage }} success)'
+            description: 'Direct probe to 1.1.1.1 is failing — if technitium probes are also failing, suspect cluster egress/upstream rather than technitium itself.'

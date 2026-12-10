@@ -26,7 +26,7 @@ spec:
         probe_type: dns
   metricRelabelings:
     - sourceLabels: [instance]
-      regex: 'dns://([^.:]+).*'
+      regex: 'dns://([^:/]+).*'
       targetLabel: instance
       replacement: '$1'
       action: replace
@@ -55,7 +55,7 @@ spec:
         probe_type: dns-tcp
   metricRelabelings:
     - sourceLabels: [instance]
-      regex: 'dns://([^.:]+).*'
+      regex: 'dns://([^:/]+).*'
       targetLabel: instance
       replacement: '$1'
       action: replace
