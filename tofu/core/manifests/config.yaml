@@ -7,7 +7,7 @@ nodes:
       - hostname: m715q-worker-1
         type: worker
         cores: 4
-        memory: 18
+        memory: 19
         disk: 100
         ip: 192.168.30.111
         # TODO: replace with extensions below
@@ -32,7 +32,7 @@ nodes:
       - hostname: m715q2-controlplane-1
         type: controlplane
         cores: 2
-        memory: 6
+        memory: 7
         disk: 50
         ip: 192.168.30.120
         # TODO: replace with extensions below
@@ -63,7 +63,7 @@ nodes:
         type: controlplane
         isMainControlplane: true
         cores: 2
-        memory: 6
+        memory: 7
         disk: 100
         ip: 192.168.30.100
         # TODO: replace with extensions below
@@ -103,7 +103,7 @@ nodes:
       - hostname: m920q-controlplane-1
         type: controlplane
         cores: 2
-        memory: 6
+        memory: 7
         disk: 100
         ip: 192.168.30.130
         # TODO: replace with extensions below
@@ -144,7 +144,7 @@ nodes:
       - hostname: m70qg3-worker-1
         type: worker
         cores: 12
-        memory: 24
+        memory: 25
         disk: 200
         ip: 192.168.30.141
         # TODO: replace with extensions below
