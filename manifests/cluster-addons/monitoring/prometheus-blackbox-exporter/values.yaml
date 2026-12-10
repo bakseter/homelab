@@ -6,6 +6,15 @@ prometheus-blackbox-exporter:
 
   releaseLabel: true
 
+  dnsConfig:
+    options:
+      - name: ndots
+        value: '1'
+      - name: timeout
+        value: '2'
+      - name: attempts
+        value: '2'
+
   serviceMonitor:
     enabled: true
     defaults:
