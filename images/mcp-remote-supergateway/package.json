@@ -4,7 +4,7 @@
   "private": true,
   "description": "Streamable HTTP bridge in front of mcp-remote",
   "dependencies": {
-    "mcp-remote": "0.18.0",
+    "mcp-remote": "0.18.1",
     "supergateway": "4.4.0"
   }
 }
