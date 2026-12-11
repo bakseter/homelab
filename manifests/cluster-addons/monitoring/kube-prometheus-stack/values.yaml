@@ -12,7 +12,7 @@ kube-prometheus-stack:
       image:
         registry: quay.io
         repository: prometheus/prometheus
-        tag: v3.16.0-distroless
+        tag: v3.17.0-distroless
         sha: 9764044e09eb2c9e1abdb12d0f0188d4efb7384b0262d3c080f0fc59045c89ba
 
       externalUrl: https://prometheus.int.bakseter.net
