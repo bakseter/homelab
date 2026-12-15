@@ -10,6 +10,7 @@ crowdsec:
         query: |
           {k8s_namespace_name="envoy-gateway-system", service_name="cloudflared-gateway"}
         limit: 1000
+        no_ready_check: true
         labels:
           type: envoy
 
