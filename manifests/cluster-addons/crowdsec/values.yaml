@@ -1,1 +1,12 @@
-crowdsec: {}
+crowdsec:
+  container_runtime: containerd
+
+  agent:
+    acquisition:
+      - namespace: envoy-gateway-system
+        podName: cloudflared-gateway-*
+        program: envoy
+        poll_without_inotify: true
+    env:
+      - name: COLLECTIONS
+        value: 'crowdsecurity/envoy crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
