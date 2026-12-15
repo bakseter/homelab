@@ -6,7 +6,7 @@ crowdsec:
 
     additionalAcquisition:
       - source: loki
-        url: http://loki-gateway.monitoring.svc.cluster.local:8080
+        url: http://loki-gateway.monitoring.svc.cluster.local
         query: |
           {k8s_namespace_name="envoy-gateway-system", service_name="cloudflared-gateway"}
         limit: 1000
