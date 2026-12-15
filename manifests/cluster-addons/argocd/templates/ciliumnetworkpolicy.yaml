@@ -244,6 +244,7 @@ spec:
         - matchName: code.forgejo.org
         - matchName: codeberg.org
         - matchName: cr.agentgateway.dev
+        - matchName: crowdsecurity.github.io
         - matchName: democratic-csi.github.io
         - matchName: ghcr.io
         - matchName: github.com

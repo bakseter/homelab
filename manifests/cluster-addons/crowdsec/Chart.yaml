@@ -4,4 +4,4 @@ version: 0.1.0
 dependencies:
   - name: crowdsec
     version: 0.24.3
-    repository: https://crowdsecurity.github.io/helm-charts/crowdsec
+    repository: https://crowdsecurity.github.io/helm-charts
