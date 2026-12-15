@@ -2,11 +2,17 @@ crowdsec:
   container_runtime: containerd
 
   agent:
+    isDeployment: true
+
     acquisition:
-      - namespace: envoy-gateway-system
-        podName: cloudflared-gateway-*
-        program: envoy
-        poll_without_inotify: true
+      - source: loki
+        url: http://loki-gateway.monitoring.svc.cluster.local
+        query: |
+          {k8s_namespace_name="envoy-gateway-system", service_name="cloudflared-gateway"}
+        limit: 1000
+        labels:
+          type: envoy
+
     env:
       - name: COLLECTIONS
-        value: 'crowdsecurity/envoy crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
+        value: 'crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
