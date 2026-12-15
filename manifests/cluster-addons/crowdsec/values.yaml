@@ -28,3 +28,9 @@ crowdsec:
     env:
       - name: COLLECTIONS
         value: 'crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
+
+    wait_for_lapi:
+      securityContext:
+        capabilities:
+          drop:
+            - ALL
