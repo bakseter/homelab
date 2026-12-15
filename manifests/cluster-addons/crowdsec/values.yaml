@@ -34,3 +34,14 @@ crowdsec:
         capabilities:
           drop:
             - ALL
+
+  lapi:
+    securityContext:
+      capabilities:
+        drop:
+          - ALL
+
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
