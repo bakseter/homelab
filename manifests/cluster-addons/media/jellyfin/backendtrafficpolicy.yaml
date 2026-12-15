@@ -8,6 +8,7 @@ spec:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
       name: jellyfin
+
   timeout:
     http:
       requestTimeout: 3600s
