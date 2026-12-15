@@ -25,6 +25,8 @@ spec:
           env:
             - name: CONFIG_INSTANCE_LAPI_URL
               value: http://crowdsec-service.crowdsec.svc.cluster.local:8080
+            - name: CONFIG_INSTANCE_METRICS_URL
+              value: http://crowdsec-service.crowdsec.svc.cluster.local:6060/metrics
             - name: CONFIG_INSTANCE_LAPI_AUTH_USERNAME
               value: crowdsec-web-ui
             - name: CONFIG_INSTANCE_LAPI_AUTH_PASSWORD
