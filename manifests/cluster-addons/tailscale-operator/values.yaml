@@ -2,7 +2,7 @@ tailscale-operator:
   operatorConfig:
     image:
       repository: docker.io/tailscale/k8s-operator
-      digest: sha256:0851bb0029d3bdf9f94ce94f7f407ab12a5392630effb39a7158d1b63dfcf78a # v1.106.4
+      digest: sha256:bddda358922c3788b1da3d772249320fdb87e75b6955a1311ef2973e32565fce # v1.106.5
 
     podSecurityContext:
       runAsNonRoot: true
@@ -24,7 +24,7 @@ tailscale-operator:
   proxyConfig:
     image:
       repository: docker.io/tailscale/tailscale
-      digest: sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c # v1.106.4
+      digest: sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387 # v1.106.5
 
   apiServerProxyConfig:
     allowImpersonation: true
