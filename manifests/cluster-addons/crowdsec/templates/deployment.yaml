@@ -13,7 +13,8 @@ spec:
       app.kubernetes.io/name: crowdsec-web-ui
   template:
     metadata:
-      app.kubernetes.io/name: crowdsec-web-ui
+      labels:
+        app.kubernetes.io/name: crowdsec-web-ui
     spec:
       containers:
         - name: crowdsec-web-ui
