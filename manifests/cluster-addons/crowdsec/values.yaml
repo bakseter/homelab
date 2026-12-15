@@ -77,3 +77,9 @@ crowdsec:
     podSecurityContext:
       seccompProfile:
         type: RuntimeDefault
+
+    metrics:
+      serviceMonitor:
+        enabled: true
+        additionalLabels:
+          release: kube-prometheus-stack

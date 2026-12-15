@@ -36,6 +36,7 @@ kube-prometheus-stack:
               - authentik
               - cert-manager
               - cloudflared
+              - crowdsec
               - immich
               - kagent
               - kube-system # cilium hubble
