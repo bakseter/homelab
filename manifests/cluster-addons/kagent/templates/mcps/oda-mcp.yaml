@@ -96,7 +96,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: bridge
-          image: ghcr.io/bakseter/homelab/mcp-remote-supergateway:latest@sha256:a6bd40d26099d46162a6f7466062dc035e3bfd25f13901bddd6ef6dceb236f53
+          image: ghcr.io/bakseter/homelab/mcp-remote-supergateway:latest@sha256:cce2f701107a4189d3bf916bbc23698bb5846e3e363d68ba72a2d10303eec12a
           command: ['/bin/sh', '/scripts/bootstrap.sh']
           ports:
             - name: mcp
