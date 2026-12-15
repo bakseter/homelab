@@ -4,7 +4,7 @@ crowdsec:
   agent:
     isDeployment: true
 
-    acquisition:
+    additionalAcquisition:
       - source: loki
         url: http://loki-gateway.monitoring.svc.cluster.local
         query: |
