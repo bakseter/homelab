@@ -13,6 +13,18 @@ crowdsec:
         labels:
           type: envoy
 
+    securityContext:
+      capabilities:
+        drop:
+          - ALL
+
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+
+    hostVarLog: false
+
     env:
       - name: COLLECTIONS
         value: 'crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
