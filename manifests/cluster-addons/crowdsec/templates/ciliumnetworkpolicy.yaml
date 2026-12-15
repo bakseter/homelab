@@ -23,6 +23,7 @@ spec:
               - matchName: 'crowdsec-service.crowdsec.svc.cluster.local'
               - matchName: 'version.crowdsec.net'
               - matchName: 'cdn-hub.crowdsec.net'
+              - matchName: 'hub-data.crowdsec.net'
 
     - toEndpoints:
         - matchLabels:
@@ -36,6 +37,7 @@ spec:
     - toFQDNs:
         - matchName: 'version.crowdsec.net'
         - matchName: 'cdn-hub.crowdsec.net'
+        - matchName: 'hub-data.crowdsec.net'
       toPorts:
         - ports:
             - port: '443'
