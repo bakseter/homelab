@@ -21,6 +21,8 @@ spec:
           rules:
             dns:
               - matchName: 'crowdsec-service.crowdsec.svc.cluster.local'
+              - matchName: 'loki-gateway.monitoring.svc.cluster.local'
+              #
               - matchName: 'version.crowdsec.net'
               - matchName: 'cdn-hub.crowdsec.net'
               - matchName: 'hub-data.crowdsec.net'
@@ -29,6 +31,16 @@ spec:
         - matchLabels:
             k8s-app: crowdsec
             type: lapi
+      toPorts:
+        - ports:
+            - port: '8080'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: loki
+            app.kubernetes.io/component: gateway
       toPorts:
         - ports:
             - port: '8080'

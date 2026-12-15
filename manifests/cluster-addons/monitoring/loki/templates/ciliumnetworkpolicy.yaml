@@ -298,21 +298,13 @@ spec:
             k8s:io.kubernetes.pod.namespace: otel
             app.kubernetes.io/instance: opentelemetry-collector
             app.kubernetes.io/name: agent
-      toPorts:
-        - ports:
-            - port: '8080'
-              protocol: TCP
-
-    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: crowdsec
+            k8s-app: crowdsec
+            component: agent
         - matchLabels:
             app.kubernetes.io/name: loki
             app.kubernetes.io/component: canary
-      toPorts:
-        - ports:
-            - port: '8080'
-              protocol: TCP
-
-    - fromEndpoints:
         - matchLabels:
             app: grafana
       toPorts:
