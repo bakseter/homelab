@@ -20,8 +20,7 @@ spec:
       selfHeal: true
     managedNamespaceMetadata:
       labels:
-        pod-security.kubernetes.io/warn: restricted
-        pod-security.kubernetes.io/enforce: privileged
+        pod-security.kubernetes.io/enforce: restricted
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
