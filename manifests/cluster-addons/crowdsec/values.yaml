@@ -20,9 +20,9 @@ crowdsec:
 
     podSecurityContext:
       runAsNonRoot: true
-      runAsUser: 65534
-      runAsGroup: 65534
-      fsGroup: 65534
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
       seccompProfile:
         type: RuntimeDefault
 
@@ -43,11 +43,11 @@ crowdsec:
       capabilities:
         drop:
           - ALL
-        add:
-          - SETUID
-          - SETGID
-          - DAC_OVERRIDE
 
     podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
       seccompProfile:
         type: RuntimeDefault
