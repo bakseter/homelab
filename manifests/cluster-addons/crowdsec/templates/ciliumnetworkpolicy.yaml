@@ -82,10 +82,16 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/name: prometheus
+        - matchLabels:
+            app.kubernetes.io/name: crowdsec-web-ui
       toPorts:
         - ports:
             - port: '6060'
               protocol: TCP
+          rules:
+            http:
+              method: GET
+              path: /metrics
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -118,3 +124,10 @@ spec:
         - ports:
             - port: '8080'
               protocol: TCP
+        - ports:
+            - port: '6060'
+              protocol: TCP
+          rules:
+            http:
+              method: GET
+              path: /metrics
