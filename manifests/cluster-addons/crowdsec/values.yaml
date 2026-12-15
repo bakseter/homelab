@@ -1,21 +1,6 @@
 crowdsec:
   container_runtime: containerd
 
-  lapi:
-    securityContext:
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop:
-          - ALL
-        add:
-          - SETUID
-          - SETGID
-          - DAC_OVERRIDE
-
-    podSecurityContext:
-      seccompProfile:
-        type: RuntimeDefault
-
   agent:
     isDeployment: true
 
@@ -29,7 +14,6 @@ crowdsec:
           type: envoy
 
     securityContext:
-      allowPrivilegeEscalation: false
       capabilities:
         drop:
           - ALL
@@ -49,4 +33,21 @@ crowdsec:
         value: 'crowdsecurity/http-cve crowdsecurity/base-http-scenarios'
 
     wait_for_lapi:
-      enabled: false
+      securityContext:
+        capabilities:
+          drop:
+            - ALL
+
+  lapi:
+    securityContext:
+      capabilities:
+        drop:
+          - ALL
+        add:
+          - SETUID
+          - SETGID
+          - DAC_OVERRIDE
+
+    podSecurityContext:
+      seccompProfile:
+        type: RuntimeDefault
