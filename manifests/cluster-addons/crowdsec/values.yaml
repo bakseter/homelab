@@ -1,6 +1,34 @@
 crowdsec:
   container_runtime: containerd
 
+  config:
+    parsers:
+      s01-parse:
+        envoy-otel-logs.yaml: |
+          name: homelab/envoy-otel-logs
+          description: "Envoy Gateway access logs via Loki line_format"
+          filter: "evt.Line.Labels.type == 'envoy'"
+          onsuccess: next_stage
+          pattern_syntax:
+            ENVOYIP: '[0-9a-fA-F:.]+?'
+            ENVOYTOKEN: '[^ ]+'
+          grok:
+            pattern: '^%{ENVOYIP:remote_addr}:%{INT:remote_port} %{WORD:verb} %{ENVOYTOKEN:host} %{ENVOYTOKEN:request} %{INT:status} %{GREEDYDATA:http_user_agent}$'
+            apply_on: Line.Raw
+          statics:
+            - meta: log_type
+              value: http_access-log
+            - meta: service
+              value: http
+            - meta: source_ip
+              expression: evt.Parsed.remote_addr
+            - meta: http_status
+              expression: evt.Parsed.status
+            - meta: http_path
+              expression: evt.Parsed.request
+            - meta: http_verb
+              expression: evt.Parsed.verb
+
   agent:
     isDeployment: true
 
@@ -9,6 +37,7 @@ crowdsec:
         url: http://loki-gateway.monitoring.svc.cluster.local
         query: |
           {k8s_namespace_name="envoy-gateway-system", service_name="cloudflared-gateway"}
+            | line_format "{{.downstream_remote_address}} {{.method}} {{._authority}} {{.x_envoy_origin_path}} {{.response_code}} {{.user_agent}}"
         limit: 1000
         no_ready_check: true
         labels:
