@@ -21,7 +21,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: beets
-              image: ghcr.io/bakseter/homelab/beets:latest@sha256:dc6cf68fbfcea3a6f9523d3434f8647fe810cd1f504db3af32f33a535199d73a
+              image: ghcr.io/bakseter/homelab/beets:latest@sha256:bf07e439c7349cbfadb2d5922cd7560bc7b9dcf5b6644234a09d8fc2d3951864
               command: ['/bin/sh', '-c']
               args:
                 - |
