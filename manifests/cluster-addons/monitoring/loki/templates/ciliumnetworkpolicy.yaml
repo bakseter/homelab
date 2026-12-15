@@ -301,7 +301,7 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: crowdsec
             k8s-app: crowdsec
-            component: agent
+            type: agent
         - matchLabels:
             app.kubernetes.io/name: loki
             app.kubernetes.io/component: canary
