@@ -30,6 +30,7 @@ crowdsec:
               expression: evt.Parsed.verb
 
   agent:
+    replicas: 0
     isDeployment: true
 
     additionalAcquisition:
@@ -65,6 +66,8 @@ crowdsec:
             - ALL
 
   lapi:
+    replicas: 0
+
     securityContext:
       capabilities:
         drop:
