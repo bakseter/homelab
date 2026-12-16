@@ -2,6 +2,10 @@ cluster:
   etcd:
     extraArgs:
       listen-metrics-urls: http://0.0.0.0:2381
+  externalCloudProvider:
+    enabled: true
+    manifests:
+      - https://raw.githubusercontent.com/siderolabs/talos-cloud-controller-manager/refs/tags/v1.14.1/docs/deploy/cloud-controller-manager.yml
 ---
 apiVersion: v1alpha1
 kind: KubeServiceAccountConfig
@@ -11,3 +15,10 @@ issuer:
 apiVersion: v1alpha1
 kind: KubeProxyConfig
 enabled: false
+---
+apiVersion: v1alpha1
+kind: KubeTalosAPIAccessConfig
+allowedRoles:
+  - os:reader
+allowedKubernetesNamespaces:
+  - kube-system

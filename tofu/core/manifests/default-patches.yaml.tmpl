@@ -19,9 +19,6 @@ machine:
 ---
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
-installer:
-  # TODO: don't hardcode schematic
-  image: factory.talos.dev/nocloud-installer/ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515:${talos_version}
 provisioning:
   diskSelector:
     match: disk.dev_path == '/dev/sda'
@@ -35,6 +32,7 @@ apiVersion: v1alpha1
 kind: KubeletConfig
 extraArgs:
   rotate-server-certificates: true
+  cloud-provider: external
 config:
   imageGCHighThresholdPercent: 60
   imageGCLowThresholdPercent: 40
