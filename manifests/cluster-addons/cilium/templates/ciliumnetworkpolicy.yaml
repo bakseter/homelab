@@ -145,21 +145,12 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: metrics-server
+  name: talos-cloud-controller-manager
   namespace: kube-system
 spec:
   endpointSelector:
     matchLabels:
-      k8s-app: metrics-server
-
-  ingress:
-    - fromEntities:
-        - remote-node
-        - host
-      toPorts:
-        - ports:
-            - port: '10250'
-              protocol: TCP
+      app.kubernetes.io/name: talos-cloud-controller-manager
 
   egress:
     - toEntities:
@@ -168,11 +159,12 @@ spec:
         - ports:
             - port: '6443'
               protocol: TCP
+            - port: '50000'
+              protocol: TCP
 
     - toEntities:
-        - remote-node
         - host
       toPorts:
         - ports:
-            - port: '10250'
+            - port: '50000'
               protocol: TCP
