@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:f2d2167dba93301db72c4abb7eac15033ea3e10f93d8cf4fcf0aaad7b403f74d AS build
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:4648f52de7c1fa4f0c72f5db9e57aac7eb079ffa2c0be692b7fe39ac0fd50fd3 AS build
 
 ARG FETCH_VERSION=2026.12.5
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
