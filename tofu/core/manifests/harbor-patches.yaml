@@ -1,6 +1,6 @@
 apiVersion: v1alpha1
 kind: StaticHostConfig
-name: 10.111.229.80 # svc/tailscale-int-gateway
+name: 10.110.253.157 # svc/tailscale-int-gateway
 hostnames:
   - harbor.int.bakseter.net
 ---
