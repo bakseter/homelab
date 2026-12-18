@@ -976,7 +976,7 @@ spec:
         - alert: ProxmoxHighMemoryUsage
           expr: |
             100 * (1 - node_memory_MemAvailable_bytes{job="node-exporter-proxmox"}
-            / node_memory_MemTotal_bytes{job="node-exporter-proxmox"}) > 90
+            / node_memory_MemTotal_bytes{job="node-exporter-proxmox"}) > 92
           for: 5m
           labels:
             severity: warning
