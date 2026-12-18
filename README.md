@@ -70,7 +70,6 @@ _(list might not be 100% up to date)_
 - **Jellyfin**, **Seerr**, **Radarr**, **Sonarr**, **Lidarr**, **Prowlarr** and **sabnzbd** for media management
 - **Audiobookshelf** for podcasts
 - **Vaultwarden** for password management
-- **Cryptpad** for office suite
 
 ### Hobby projects
 
