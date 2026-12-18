@@ -220,6 +220,17 @@ spec:
         - ports:
             - port: '4318'
               protocol: TCP
+
+    - toFQDNs:
+        - matchName: 'auth.docker.io'
+        - matchName: 'registry-1.docker.io'
+        - matchName: 'production.cloudfront.docker.com'
+        - matchName: 'ghcr.io'
+        - matchName: 'pkg-containers.githubusercontent.com'
+      toPorts:
+        - ports:
+            - port: '443'
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -351,6 +362,17 @@ spec:
       toPorts:
         - ports:
             - port: '4318'
+              protocol: TCP
+
+    - toFQDNs:
+        - matchName: 'auth.docker.io'
+        - matchName: 'registry-1.docker.io'
+        - matchName: 'production.cloudfront.docker.com'
+        - matchName: 'ghcr.io'
+        - matchName: 'pkg-containers.githubusercontent.com'
+      toPorts:
+        - ports:
+            - port: '443'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
