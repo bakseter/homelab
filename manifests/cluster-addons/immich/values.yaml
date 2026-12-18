@@ -33,10 +33,6 @@ immich:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
               tag: v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d
-            env:
-              # https://github.com/immich-app/immich/issues/30729
-              ORT_DISABLE_TELEMETRY:
-                value: '1'
             resources:
               requests:
                 cpu: 500m
