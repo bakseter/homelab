@@ -11,4 +11,4 @@ spec:
     workerPoolRef:
       name: kagent-default
   workload:
-    image: ghcr.io/kagent-dev/kagent/golang-adk:1.0.2@sha256:b30410d8b267e570db18343feda6582766da1feb64d337ba398bd416da247692
+    image: ghcr.io/kagent-dev/kagent/golang-adk:1.1.0@sha256:bc9914f741a06f21cd440f8f7ddbc32b9c5bb1978e27f1c8d80d6da69ac08a7e
