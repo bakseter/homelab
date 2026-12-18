@@ -1,7 +1,7 @@
 open-webui:
   image:
     repository: ghcr.io/open-webui/open-webui
-    tag: v0.14.0-slim@sha256:a1f53f3eef2c36ea9881940691eeed6a99fea48288485b78a8d3eba860814a1e
+    tag: v0.14.2-slim@sha256:47559367977a7e68ad67d1cb44680f578b87f619f2ea378cf7aa164bd7d7a482
 
   containerSecurityContext:
     allowPrivilegeEscalation: false
