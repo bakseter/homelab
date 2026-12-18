@@ -78,6 +78,20 @@ data:
       "providers": {
         "mistral": {
           "models": {
+            "mistral-5-flash": {
+              "rates": {
+                "input": "0.21",
+                "output": "0.6",
+                "cacheRead": "0.025"
+              }
+            },
+            "mistral-5-nano": {
+              "rates": {
+                "input": "0.105",
+                "output": "0.3",
+                "cacheRead": "0.0125"
+              }
+            },
             "mistral-large-4": {
               "rates": {
                 "input": "0.7",

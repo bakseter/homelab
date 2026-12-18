@@ -36,3 +36,16 @@ spec:
     baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
   apiKeySecret: agentgateway-virtual-key
   apiKeySecretKey: VIRTUAL_KEY
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: mistral-5-flash
+  namespace: kagent
+spec:
+  model: mistral-5-flash
+  provider: Mistral
+  mistral:
+    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
+  apiKeySecret: agentgateway-virtual-key
+  apiKeySecretKey: VIRTUAL_KEY
