@@ -16,7 +16,7 @@ spec:
             severity: warning
           annotations:
             summary: '{{ $value }} internal service probe(s) down'
-            description: 'Blackbox internal probes failing: {{ $labels.instance | default "see probe_success==0" }}. Probe detail: probe_success{job="internal"} == 0.'
+            description: 'Blackbox internal probes failing: {{ $labels.instance }}. Probe detail: probe_success{job="internal"} == 0.'
 
         - alert: ProbeDownPublic
           expr: count(probe_success{job="http"} == 0) > 0
@@ -65,7 +65,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: 'Node {{ $labels.nodename | default $labels.instance }} /var at {{ $value | humanizePercentage }}'
+            summary: 'Node {{ $labels.nodename }} /var at {{ $value | humanizePercentage }}'
             description: 'Root volume /var (Talos host disk) above 85% for 15m.'
 
         - alert: PendingPodsStuck
