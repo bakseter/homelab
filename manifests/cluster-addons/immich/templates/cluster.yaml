@@ -16,8 +16,8 @@ spec:
       - 'vchord.so'
   bootstrap:
     initdb:
-      # TODO: Use managed extensions (pg 18)
+      # Commands based on: https://immich.app/docs/administration/postgres-standalone/#without-superuser-permission
       postInitApplicationSQL:
-        # Commands based on: https://immich.app/docs/administration/postgres-standalone/#without-superuser-permission
+        - ALTER USER app WITH SUPERUSER;
         - CREATE EXTENSION vchord CASCADE;
         - CREATE EXTENSION earthdistance CASCADE;
