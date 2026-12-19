@@ -14,10 +14,10 @@ spec:
   postgresql:
     shared_preload_libraries:
       - 'vchord.so'
+  enableSuperuserAccess: true
   bootstrap:
     initdb:
       # Commands based on: https://immich.app/docs/administration/postgres-standalone/#without-superuser-permission
       postInitApplicationSQL:
-        - ALTER USER app WITH SUPERUSER;
         - CREATE EXTENSION vchord CASCADE;
         - CREATE EXTENSION earthdistance CASCADE;
