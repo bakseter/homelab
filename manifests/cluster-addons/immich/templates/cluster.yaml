@@ -10,7 +10,7 @@ spec:
   enablePDB: false
   storage:
     size: 3Gi
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.13-1.1.1
   postgresql:
     shared_preload_libraries:
       - 'vchord.so'
