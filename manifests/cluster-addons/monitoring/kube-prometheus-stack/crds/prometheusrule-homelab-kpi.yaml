@@ -98,7 +98,7 @@ spec:
     - name: homelab.kpi.storage
       rules:
         - alert: LonghornUnhealthyVolumes
-          expr: count(longhorn_volume_robustness{state="healthy"} != 1) > 0
+          expr: count(longhorn_volume_robustness{state=~"healthy|unknown"} != 1) > 0
           for: 5m
           labels:
             severity: critical
