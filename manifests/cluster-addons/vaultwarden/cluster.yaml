@@ -7,6 +7,14 @@ metadata:
     bakseter.net/backup-primary: 'true'
 spec:
   instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:aa612272d7842711011a266d763111ff0ada3a61b7c040d1e6905654fdd5b0f5
   enablePDB: false
+  inheritedMetadata:
+    labels:
+      recurring-job.longhorn.io/source: enabled
+      recurring-job-group.longhorn.io/fstrim: enabled
+  affinity:
+    nodeSelector:
+      node.longhorn.io/create-default-disk: 'config'
   storage:
     size: 2Gi
