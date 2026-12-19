@@ -4,6 +4,7 @@ metadata:
   name: cnpg-grafana-dashboard
   namespace: cnpg-system
 spec:
+  allowCrossNamespaceImport: true
   instanceSelector:
     matchLabels:
       dashboards: grafana
