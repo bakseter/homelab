@@ -7,7 +7,7 @@ metadata:
     bakseter.net/backup-primary: 'true'
 spec:
   instances: 3
-  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:03e8e8594880bd73b261e6caa9da385adda269b61f1ca9dd94f53e4d1b03c57e
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:9955fe9f9b675c4c4ac3891b96ea58a69dc7e029211c9d6a6cd1b2b68deb57c9
   inheritedMetadata:
     labels:
       recurring-job.longhorn.io/source: enabled
