@@ -1,24 +1,13 @@
 apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaFolder
-metadata:
-  name: homelab
-  namespace: monitoring
-spec:
-  instanceSelector:
-    matchLabels:
-      dashboards: grafana
-  title: homelab
----
-apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: homelab
   namespace: monitoring
 spec:
+  folder: homelab
   instanceSelector:
     matchLabels:
       dashboards: grafana
-  folder: homelab
   json: |
     {
       "annotations": {

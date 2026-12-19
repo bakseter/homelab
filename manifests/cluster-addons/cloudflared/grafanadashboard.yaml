@@ -1,16 +1,4 @@
 apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaFolder
-metadata:
-  name: cloudflared
-  namespace: cloudflared
-spec:
-  allowCrossNamespaceImport: true
-  title: cloudflared
-  instanceSelector:
-    matchLabels:
-      dashboards: grafana
----
-apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: cloudflared
