@@ -20,3 +20,4 @@ helmCharts:
 resources:
   - ciliumnetworkpolicy.yaml
   - https://raw.githubusercontent.com/cloudnative-pg/artifacts/refs/heads/main/image-catalogs-extensions/catalog-minimal-trixie.yaml
+  - grafanadashboard.yaml
