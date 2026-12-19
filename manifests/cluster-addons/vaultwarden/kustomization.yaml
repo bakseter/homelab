@@ -16,6 +16,14 @@ resources:
 
 patches:
   - target:
+      kind: Deployment
+      name: vaultwarden
+    patch: |-
+      - op: replace
+        path: /spec/revisionHistoryLimit
+        value: 5
+
+  - target:
       kind: PersistentVolumeClaim
       name: vaultwarden-data-vaultwarden-0
     patch: |-

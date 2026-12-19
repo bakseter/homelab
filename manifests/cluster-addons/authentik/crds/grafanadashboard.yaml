@@ -1,16 +1,4 @@
 apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaFolder
-metadata:
-  name: authentik
-  namespace: authentik
-spec:
-  allowCrossNamespaceImport: true
-  title: authentik
-  instanceSelector:
-    matchLabels:
-      dashboards: grafana
----
-apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: authentik

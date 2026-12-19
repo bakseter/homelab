@@ -299,10 +299,6 @@ spec:
             app.kubernetes.io/instance: opentelemetry-collector
             app.kubernetes.io/name: agent
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: crowdsec
-            k8s-app: crowdsec
-            type: agent
-        - matchLabels:
             app.kubernetes.io/name: loki
             app.kubernetes.io/component: canary
         - matchLabels:

@@ -1,24 +1,13 @@
 apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaFolder
-metadata:
-  name: proxmox
-  namespace: monitoring
-spec:
-  instanceSelector:
-    matchLabels:
-      dashboards: grafana
-  title: proxmox
----
-apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: proxmox
   namespace: monitoring
 spec:
+  folder: proxmox
   instanceSelector:
     matchLabels:
       dashboards: grafana
-  folder: proxmox
   json: |
     {
       "annotations": {

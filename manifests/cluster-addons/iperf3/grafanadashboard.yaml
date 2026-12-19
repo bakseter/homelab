@@ -1,26 +1,14 @@
 apiVersion: grafana.integreatly.org/v1beta1
-kind: GrafanaFolder
-metadata:
-  name: iperf3
-  namespace: iperf3
-spec:
-  allowCrossNamespaceImport: true
-  instanceSelector:
-    matchLabels:
-      dashboards: grafana
-  title: iperf3
----
-apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: iperf3
   namespace: iperf3
 spec:
   allowCrossNamespaceImport: true
+  folder: iperf3
   instanceSelector:
     matchLabels:
       dashboards: grafana
-  folder: iperf3
   json: |
     {
       "title": "iperf3 — Network Mesh",
