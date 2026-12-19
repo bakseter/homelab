@@ -128,3 +128,9 @@ immich:
       main:
         labels:
           release: kube-prometheus-stack
+
+    persistence:
+      cache:
+        type: persistentVolumeClaim
+        size: 5Gi
+        accessMode: ReadWriteMany
