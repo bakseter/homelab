@@ -48,7 +48,7 @@ spec:
               - matchName: 'kagent-database-rw.kagent.svc.cluster.local'
               - matchName: 'kagent-tools.kagent.svc.cluster.local'
               - matchName: 'kagent-controller.kagent.svc.cluster.local'
-              - matchName: 'ate-api-server.ate-system.svc.cluster.local'
+              - matchName: 'api.ate-system.svc.cluster.local'
               - matchName: 'ate-idp-server.ate-system.svc.cluster.local'
               - matchName: 'atenet-router.ate-system.svc.cluster.local'
               - matchName: 'mcp-gateway.agentgateway-system.svc.cluster.local'
