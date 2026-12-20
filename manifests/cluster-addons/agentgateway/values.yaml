@@ -25,9 +25,7 @@ agentgateway:
 
   monitoring:
     enabled: true
-
     serviceMonitor:
       enabled: true
-
       extraLabels:
         release: kube-prometheus-stack

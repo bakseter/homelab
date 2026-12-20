@@ -46,7 +46,7 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchPattern: 'kubernetes.default.svc.cluster.local'
 
     - toEntities:
         - kube-apiserver
@@ -113,7 +113,9 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'agentgateway.agentgateway-system.svc.cluster.local'
+              - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
+              - matchName: 'api.mistral.ai'
 
     - toEndpoints:
         - matchLabels:
@@ -134,12 +136,11 @@ spec:
             - port: '4317'
               protocol: TCP
 
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: mistral-reasoning-normalizer
+    - toFQDNs:
+        - matchName: 'api.mistral.ai'
       toPorts:
         - ports:
-            - port: '8080'
+            - port: '443'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -197,7 +198,12 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'agentgateway.agentgateway-system.svc.cluster.local'
+              - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
+              - matchName: 'oda-mcp.kagent.svc.cluster.local'
+              - matchName: 'grafana-mcp.monitoring.svc.cluster.local'
+              - matchName: 'fetch-mcp.kagent.svc.cluster.local'
+              - matchName: 'api.githubcopilot.com'
 
     - toEndpoints:
         - matchLabels:
