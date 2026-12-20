@@ -269,6 +269,8 @@ spec:
               protocol: TCP
             - port: '8104' # fetch-mcp
               protocol: TCP
+            - port: '8105' # amex-mcp
+              protocol: TCP
 
     - toEndpoints:
         - matchLabels:
