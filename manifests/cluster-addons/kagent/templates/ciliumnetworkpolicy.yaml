@@ -300,7 +300,7 @@ spec:
               - matchName: 'atenet-egress.ate-system.svc.cluster.local'
               - matchName: 'atenet-router.ate-system.svc.cluster.local'
               - matchName: '_grpclb._tcp.atenet-router.ate-system.svc.cluster.local'
-              - matchName; '_grpc_config.atenet-router.ate-system.svc.cluster.local'
+              - matchName: '_grpc_config.atenet-router.ate-system.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
