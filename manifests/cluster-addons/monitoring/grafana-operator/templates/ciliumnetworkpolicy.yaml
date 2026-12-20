@@ -36,7 +36,12 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'loki-gateway.monitoring.svc.cluster.local'
+              - matchName: 'prometheus-operated.monitoring.svc.cluster.local'
+              - matchName: 'tempo.monitoring.svc.cluster.local'
+              - matchName: 'authentik-server.authentik.svc.cluster.local'
+              - matchName: 'grafana.com'
+              - matchName: 'storage.googleapis.com'
 
     - toEndpoints:
         - matchLabels:
@@ -72,6 +77,12 @@ spec:
         - ports:
             - port: '9000'
               protocol: TCP
+          rules:
+            http:
+              - path: /application/o/token/
+                method: POST
+              - path: /application/o/userinfo/
+                method: GET
 
     - toFQDNs:
         - matchName: 'grafana.com' # plugins
@@ -102,7 +113,9 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'grafana-service.monitoring.svc.cluster.local'
+              - matchName: 'kubernetes.default.svc.cluster.local'
+              - matchName: 'raw.githubusercontent.com'
 
     - toEndpoints:
         - matchLabels:

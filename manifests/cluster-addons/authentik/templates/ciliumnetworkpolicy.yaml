@@ -17,6 +17,12 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: envoy-gateway-system
             gateway.envoyproxy.io/owning-gateway-name: tailscale-int
+      toPorts:
+        - ports:
+            - port: '9000'
+              protocol: TCP
+
+    - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
             app: grafana
@@ -24,6 +30,12 @@ spec:
         - ports:
             - port: '9000'
               protocol: TCP
+          rules:
+            http:
+              - path: /application/o/token/
+                method: POST
+              - path: /application/o/userinfo/
+                method: GET
 
     - fromEndpoints:
         - matchLabels:
@@ -49,11 +61,10 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'authentik-pooler-rw.authentik.svc.cluster.local'
+              - matchName: 'authentik-pooler-ro.authentik.svc.cluster.local'
 
     - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: authentik-database
         - matchLabels:
             cnpg.io/poolerName: authentik-pooler-rw
         - matchLabels:
@@ -99,15 +110,9 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
-
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: authentik-database
-      toPorts:
-        - ports:
-            - port: '5432'
-              protocol: TCP
+              - matchName: 'authentik-pooler-rw.authentik.svc.cluster.local'
+              - matchName: 'authentik-pooler-ro.authentik.svc.cluster.local'
+              - matchName: 'version.goauthentik.io'
 
     - toFQDNs:
         - matchName: 'version.goauthentik.io'
@@ -118,6 +123,10 @@ spec:
 
     - toEntities:
         - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -131,12 +140,6 @@ spec:
 
   ingress:
     - fromEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: authentik
-            app.kubernetes.io/component: server
-        - matchLabels:
-            app.kubernetes.io/instance: authentik
-            app.kubernetes.io/component: worker
         - matchLabels:
             cnpg.io/poolerName: authentik-pooler-rw
         - matchLabels:
@@ -189,10 +192,15 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'kubernetes.default.svc.cluster.local'
+              - matchName: 'authentik-database-rw.svc.cluster.local'
 
     - toEntities:
         - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
+              protocol: TCP
 
     - toEndpoints:
         - matchLabels:
@@ -241,7 +249,7 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'authentik-database-rw.authentik.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -285,7 +293,7 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'authentik-database-ro.authentik.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
