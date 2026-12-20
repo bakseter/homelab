@@ -20,7 +20,6 @@ spec:
           - get_invoice_summary
           - get_invoice_transactions
           - list_uncategorized
-          - update_transactions
 
     - mcp:
         server:
