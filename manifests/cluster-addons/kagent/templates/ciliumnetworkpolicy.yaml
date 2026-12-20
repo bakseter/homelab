@@ -45,18 +45,19 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: 'kagent-database-rw.kagent.svc.cluster.local'
-              - matchName: 'kagent-tools.kagent.svc.cluster.local'
-              - matchName: 'kagent-controller.kagent.svc.cluster.local'
-              - matchName: 'api.ate-system.svc.cluster.local'
-              - matchName: 'idp.ate-system.svc.cluster.local'
-              - matchName: '_grpclb._tcp.atenet-router.ate-system.svc.cluster.local'
-              - matchName; '_grpc_config.atenet-router.ate-system.svc.cluster.local'
-              - matchName: '_grpc_config.atenet-router.ate-system.svc.cluster.local.'
-              - matchName: 'atenet-router.ate-system.svc.cluster.local'
-              - matchName: 'mcp-gateway.agentgateway-system.svc.cluster.local'
-              - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
-              - matchName: 'kubernetes.default.svc.cluster.local'
+#             - matchName: 'kagent-database-rw.kagent.svc.cluster.local'
+#             - matchName: 'kagent-tools.kagent.svc.cluster.local'
+#             - matchName: 'kagent-controller.kagent.svc.cluster.local'
+#             - matchName: 'api.ate-system.svc.cluster.local'
+#             - matchName: 'idp.ate-system.svc.cluster.local'
+#             - matchName: '_grpclb._tcp.atenet-router.ate-system.svc.cluster.local'
+#             - matchName; '_grpc_config.atenet-router.ate-system.svc.cluster.local'
+#             - matchName: '_grpc_config.atenet-router.ate-system.svc.cluster.local.'
+#             - matchName: 'atenet-router.ate-system.svc.cluster.local'
+#             - matchName: 'mcp-gateway.agentgateway-system.svc.cluster.local'
+#             - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
+#             - matchName: 'kubernetes.default.svc.cluster.local'
+              - matchPattern: '*'
 
     - toEndpoints:
         - matchLabels:
