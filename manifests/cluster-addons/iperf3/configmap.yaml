@@ -75,5 +75,5 @@ data:
         sleep $(( 2 + $(hostname | cksum | cut -d' ' -f1) % 5 ))
       done
 
-      sleep 300
+      sleep 1800
     done
