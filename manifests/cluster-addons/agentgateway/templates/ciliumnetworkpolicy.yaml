@@ -115,7 +115,7 @@ spec:
             dns:
               - matchName: 'agentgateway.agentgateway-system.svc.cluster.local'
               - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
-              - matchName: 'api.mistral.ai'
+              - matchName: 'mistral-reasoning-normalizer.agentgateway-system.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -136,11 +136,12 @@ spec:
             - port: '4317'
               protocol: TCP
 
-    - toFQDNs:
-        - matchName: 'api.mistral.ai'
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: mistral-reasoning-normalizer
       toPorts:
         - ports:
-            - port: '443'
+            - port: '8080'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
