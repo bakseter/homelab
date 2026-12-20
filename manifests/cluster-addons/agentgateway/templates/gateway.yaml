@@ -50,3 +50,9 @@ spec:
       allowedRoutes:
         namespaces:
           from: Same
+    - name: amex
+      protocol: HTTP
+      port: 8105
+      allowedRoutes:
+        namespaces:
+          from: Same

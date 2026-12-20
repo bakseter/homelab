@@ -174,6 +174,8 @@ spec:
               protocol: TCP
             - port: '8104' # fetch-mcp
               protocol: TCP
+            - port: '8105' # amex-mcp
+              protocol: TCP
 
     - fromEndpoints:
         - matchLabels:
@@ -204,6 +206,7 @@ spec:
               - matchName: 'oda-mcp.kagent.svc.cluster.local'
               - matchName: 'grafana-mcp.monitoring.svc.cluster.local'
               - matchName: 'fetch-mcp.kagent.svc.cluster.local'
+              - matchName: 'amex-backend.amex.svc.cluster.local'
               - matchName: 'api.githubcopilot.com'
 
     - toEndpoints:
@@ -250,6 +253,15 @@ spec:
       toPorts:
         - ports:
             - port: '3000'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: amex
+            app.kubernetes.io/name: amex-backend
+      toPorts:
+        - ports:
+            - port: '8000'
               protocol: TCP
 
     - toFQDNs:
