@@ -61,14 +61,13 @@ spec:
               protocol: ANY
           rules:
             dns:
+              - matchName: 'authentik-rw.authentik.svc.cluster.local'
               - matchName: 'authentik-pooler-rw.authentik.svc.cluster.local'
               - matchName: 'authentik-pooler-ro.authentik.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
-            cnpg.io/poolerName: authentik-pooler-rw
-        - matchLabels:
-            cnpg.io/poolerName: authentik-pooler-ro
+            cnpg.io/cluster: authentik-database
       toPorts:
         - ports:
             - port: '5432'
@@ -110,9 +109,18 @@ spec:
               protocol: ANY
           rules:
             dns:
+              - matchName: 'authentik-rw.authentik.svc.cluster.local'
               - matchName: 'authentik-pooler-rw.authentik.svc.cluster.local'
               - matchName: 'authentik-pooler-ro.authentik.svc.cluster.local'
               - matchName: 'version.goauthentik.io'
+
+    - toEndpoints:
+        - matchLabels:
+            cnpg.io/cluster: authentik-database
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
 
     - toFQDNs:
         - matchName: 'version.goauthentik.io'
@@ -136,7 +144,8 @@ metadata:
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/instance: authentik-database
+      cnpg.io/cluster: authentik-database
+      app.kubernetes.io/component: database
 
   ingress:
     - fromEndpoints:
@@ -171,7 +180,12 @@ spec:
 
     - fromEndpoints:
         - matchLabels:
-            app.kubernetes.io/instance: authentik-database
+            cnpg.io/cluster: authentik-database
+            app.kubernetes.io/component: database
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
 
     - fromEntities:
         - remote-node
@@ -205,6 +219,10 @@ spec:
     - toEndpoints:
         - matchLabels:
             app.kubernetes.io/instance: authentik-database
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
 
     - toEndpoints:
         - matchLabels:
@@ -253,7 +271,8 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            app.kubernetes.io/instance: authentik-database
+            cnpg.io/cluster: authentik-database
+            app.kubernetes.io/component: database
       toPorts:
         - ports:
             - port: '5432'
@@ -297,7 +316,8 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            app.kubernetes.io/instance: authentik-database
+            cnpg.io/cluster: authentik-database
+            app.kubernetes.io/component: database
       toPorts:
         - ports:
             - port: '5432'

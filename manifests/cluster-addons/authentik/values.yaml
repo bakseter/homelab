@@ -73,6 +73,10 @@ authentik:
       - name: AUTHENTIK_POSTGRESQL__HOST
         value: authentik-pooler-rw.authentik.svc.cluster.local
 
+      # https://docs.goauthentik.io/install-config/configuration/#session-scoped-operations-and-transaction-mode-poolers
+      - name: AUTHENTIK_POSTGRESQL__DIRECT_HOST
+        value: authentik-rw.authentik.svc.cluster.local
+
       - name: AUTHENTIK_POSTGRESQL__USER
         valueFrom:
           secretKeyRef:
@@ -210,6 +214,10 @@ authentik:
       # primary — rw pooler
       - name: AUTHENTIK_POSTGRESQL__HOST
         value: authentik-pooler-rw.authentik.svc.cluster.local
+
+      # https://docs.goauthentik.io/install-config/configuration/#session-scoped-operations-and-transaction-mode-poolers
+      - name: AUTHENTIK_POSTGRESQL__DIRECT_HOST
+        value: authentik-rw.authentik.svc.cluster.local
 
       - name: AUTHENTIK_POSTGRESQL__USER
         valueFrom:
