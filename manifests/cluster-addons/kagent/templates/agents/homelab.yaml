@@ -6,7 +6,7 @@ metadata:
 spec:
   description: Helps manage the homelab.
   modelConfig:
-    name: mistral-large-4
+    name: mistral-5-flash
   systemPromptFrom:
     name: homelab-agent-prompt
     key: system-message
