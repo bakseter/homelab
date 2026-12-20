@@ -126,9 +126,27 @@ spec:
             dns:
               - matchPattern: '*'
 
-    - toFQDNs:
-        - matchPattern: '*'
-      toPorts:
-        - ports:
-            - port: '443'
-              protocol: TCP
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            # Non-public and special-purpose IPv4 space.
+            - 0.0.0.0/8
+            - 10.0.0.0/8
+            - 100.64.0.0/10       # CGNAT and Tailscale
+            - 127.0.0.0/8
+            - 169.254.0.0/16      # Includes cloud metadata, 169.254.169.254
+            - 172.16.0.0/12
+            - 192.0.0.0/24
+            - 192.0.2.0/24
+            - 192.31.196.0/24
+            - 192.52.193.0/24
+            - 192.88.99.0/24
+            - 192.168.0.0/16 # all local IPs
+            - 192.175.48.0/24
+            - 198.18.0.0/15
+            - 198.51.100.0/24
+            - 203.0.113.0/24
+            - 224.0.0.0/4
+            - 240.0.0.0/4
+            - 10.244.0.0/16 # pod subnet
+            - 10.96.0.0/12 # service subnet
