@@ -45,7 +45,15 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'kagent-database-rw.kagent.svc.cluster.local'
+              - matchName: 'kagent-tools.kagent.svc.cluster.local'
+              - matchName: 'kagent-controller.kagent.svc.cluster.local'
+              - matchName: 'ate-api-server.ate-system.svc.cluster.local'
+              - matchName: 'ate-idp-server.ate-system.svc.cluster.local'
+              - matchName: 'atenet-router.ate-system.svc.cluster.local'
+              - matchName: 'mcp-gateway.agentgateway-system.svc.cluster.local'
+              - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
+              - matchName: 'kubernetes.default.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -61,6 +69,15 @@ spec:
       toPorts:
         - ports:
             - port: '8084'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: kagent
+            app.kubernetes.io/component: controller
+      toPorts:
+        - ports:
+            - port: '8083'
               protocol: TCP
 
     - toEndpoints:
@@ -82,15 +99,6 @@ spec:
       toPorts:
         - ports:
             - port: '8443'
-              protocol: TCP
-
-    - toEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: kagent
-            app.kubernetes.io/component: controller
-      toPorts:
-        - ports:
-            - port: '8083'
               protocol: TCP
 
     - toEndpoints:
@@ -158,7 +166,7 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchPattern: 'kagent-controller.kagent.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -245,7 +253,8 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'prometheus-operated.monitoring.svc.cluster.local'
+              - matchName: 'kubernetes.default.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -285,7 +294,8 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchName: 'atenet-egress.ate-system.svc.cluster.local'
+              - matchName: 'atenet-router.ate-system.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:

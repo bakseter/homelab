@@ -1,49 +1,23 @@
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: zai-glm-5-3
-  namespace: kagent
-spec:
-  model: zai-glm-5-3
-  provider: Mistral
-  mistral:
-    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
-  apiKeySecret: agentgateway-virtual-key
-  apiKeySecretKey: VIRTUAL_KEY
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: zai-glm-5-3-flash
-  namespace: kagent
-spec:
-  model: zai-glm-5-3-flash
-  provider: Mistral
-  mistral:
-    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
-  apiKeySecret: agentgateway-virtual-key
-  apiKeySecretKey: VIRTUAL_KEY
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: mistral-large-4
-  namespace: kagent
-spec:
-  model: mistral-large-4
-  provider: Mistral
-  mistral:
-    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
-  apiKeySecret: agentgateway-virtual-key
-  apiKeySecretKey: VIRTUAL_KEY
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
   name: mistral-5-flash
   namespace: kagent
 spec:
   model: mistral-5-flash
+  provider: Mistral
+  mistral:
+    baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
+  apiKeySecret: agentgateway-virtual-key
+  apiKeySecretKey: VIRTUAL_KEY
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: mistral-5-nano
+  namespace: kagent
+spec:
+  model: mistral-5-nano
   provider: Mistral
   mistral:
     baseUrl: http://agentgateway-proxy.agentgateway-system.svc.cluster.local/v1
