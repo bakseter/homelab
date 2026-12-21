@@ -1,15 +1,11 @@
-# Compute
+# Proxmox/Talos cluster
 
-## Proxmox/Talos cluster
-
-Proxmox cluster running only Talos VMs.
-Each Proxmox node has 1-2 Talos VMs each.
-There are always at least 3 controlplane VMs, split accros
-the physical machines.
+Proxmox cluster running only Talos VMs. Each Proxmox node has 1-2 Talos VMs each.
+There are always at least 3 controlplane VMs, split accros the physical machines.
 
 Rule of thumb is any workload should run inside Talos cluster as a Kubernetes pod.
 
-### `m715q`
+## `m715q`
 
 **OS**: Proxmox Virtual Environment
 
@@ -25,7 +21,7 @@ Rule of thumb is any workload should run inside Talos cluster as a Kubernetes po
 
 **NIC 2**: 2.5Gbe
 
-### `m715q2`
+## `m715q2`
 
 **OS**: Proxmox Virtual Environment
 
@@ -43,7 +39,7 @@ Rule of thumb is any workload should run inside Talos cluster as a Kubernetes po
 
 **NIC 2**: 2.5Gbe
 
-### `m720q`
+## `m720q`
 
 **OS**: Proxmox Virtual Environment
 
@@ -61,7 +57,7 @@ Rule of thumb is any workload should run inside Talos cluster as a Kubernetes po
 
 **NIC 2**: 2.5Gbe
 
-### `m920q`
+## `m920q`
 
 **OS**: Proxmox Virtual Environment
 
@@ -79,7 +75,7 @@ Rule of thumb is any workload should run inside Talos cluster as a Kubernetes po
 
 **NIC 2**: 2.5Gbe
 
-### `m70qg3`
+## `m70qg3`
 
 **OS**: Proxmox Virtual Environment
 
@@ -93,13 +89,15 @@ Rule of thumb is any workload should run inside Talos cluster as a Kubernetes po
 
 **NIC 1**: 1Gbe
 
-## Management node
+**NIC 2**: 2.5Gbe
+
+# Management node
 
 Manages the rest of the homelab via OpenTofu and Ansible.
 Has direct access to e.g. the Proxmox/Talos cluster and NAS VLANs.
-Available via Tailscale only.
+Available via Tailscale or physical access only.
 
-### `infra`
+## `infra`
 
 **OS**: NixOS
 
@@ -113,11 +111,11 @@ Available via Tailscale only.
 
 **NIC**: 1Gbe
 
-## NAS
+# NAS
 
 Used as dedicated Kubernetes storage via NFS (democratic-csi).
 
-### _untitled_
+## _untitled_
 
 **OS**: TrueNAS
 
@@ -134,36 +132,3 @@ Used as dedicated Kubernetes storage via NFS (democratic-csi).
 **NIC 1**: 2.5Gbe
 
 **NIC 2**: 2.5Gbe
-
-## Backup DNS
-
-Runs backup Technitium DNS server.
-Available via Tailscale.
-
-### `pi`
-
-**OS**: Raspberry Pi OS Lite
-
-**Model**: Rasbpberry Pi Model 3B+
-
-# Networking
-
-## Telia C1 Smart Router
-
-Used only as modem, set to "bridge mode".
-
-## Mikrotik RB5009UPr+S+IN
-
-Main router, connected to modem.
-
-## Mikrotik hAP ax3
-
-WiFi access point, connected to router via ethernet.
-
-## Mikrotik hAP ax S
-
-Extra Wi-Fi access point, connected to router via fiber.
-
-## CRS310-8G+2S+IN
-
-Managed 2.5Gbe switch, connected to router via fiber.
