@@ -17,4 +17,4 @@ spec:
     nodeSelector:
       node.longhorn.io/create-default-disk: 'config'
   storage:
-    size: 1Gi
+    size: 2Gi

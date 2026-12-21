@@ -65,7 +65,7 @@ harbor:
   persistence:
     persistentVolumeClaim:
       registry:
-        size: 50Gi
+        size: 60Gi
       trivy:
         size: 10Gi
 
