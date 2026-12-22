@@ -2,6 +2,9 @@ kagent:
   config:
     server:
       grpcReflection: true
+      auth:
+        serviceAccount:
+          authority: homelab
 
     database:
       owner:
