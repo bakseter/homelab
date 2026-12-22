@@ -207,7 +207,7 @@ spec:
           rules:
             dns:
               - matchName: 'kubernetes.default.svc.cluster.local'
-              - matchName: 'authentik-database-rw.svc.cluster.local'
+              - matchName: 'authentik-database-rw.authentik.svc.cluster.local'
 
     - toEntities:
         - kube-apiserver
