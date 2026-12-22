@@ -4,7 +4,10 @@ metadata:
   name: kagent
   namespace: kagent
 spec:
-  kagent: {}
+  kagent:
+    compaction:
+      tokenThreshold: 100000
+      eventRetentionSize: 10
   substrate:
     snapshotPolicy:
       location: s3://ate-snapshots/kagent/
