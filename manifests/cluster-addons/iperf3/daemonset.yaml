@@ -136,7 +136,7 @@ spec:
     spec:
       containers:
         - name: iperf3
-          image: networkstatic/iperf3:latest
+          image: networkstatic/iperf3:latest@sha256:e449b7d4aa1e06076cb7645308bee5e25f7ad430741aa3e3c1fe2c592d6ea2f6
           command: ['/bin/sh', '/opt/iperf3/run.sh']
           env:
             - name: MY_IP
@@ -171,7 +171,7 @@ spec:
                 - ALL
             readOnlyRootFilesystem: true
         - name: exporter
-          image: python:3.13-alpine
+          image: python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
           command: ['python3', '/app/exporter.py']
           env:
             - name: MY_IP
