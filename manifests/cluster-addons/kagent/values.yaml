@@ -27,6 +27,9 @@ kagent:
         logs:
           endpoint: http://opentelemetry-collector-gateway.otel.svc.cluster.local:4317
           protocol: grpc
+      builtinTools:
+        disableBash: true
+        disableFileSearch: true
 
   controller:
     replicas: 1
