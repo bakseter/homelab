@@ -10,7 +10,7 @@ spec:
 
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/talos
-    version: v1.14.8
+    version: v1.15.0
 
   policy:
     drainTimeout: 10m0s
@@ -42,7 +42,7 @@ spec:
 
   talos:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/talos
-    version: v1.14.8
+    version: v1.15.0
 
   maintenance:
     windows:
