@@ -36,6 +36,10 @@
       "groupName": "immich"
     },
     {
+      "matchPackageNames": ["/kagent/"],
+      "groupName": "kagent"
+    },
+    {
       "description": "Automerge digest bumps (rebuilds of pinned tags, low risk)",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
