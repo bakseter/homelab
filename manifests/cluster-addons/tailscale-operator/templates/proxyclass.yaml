@@ -1,0 +1,38 @@
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: envoy-gateway 
+spec:
+  staticEndpoints:
+    nodePort:
+      ports:
+      - port: 31000
+        endPort: 31009
+      selector:
+        node.longhorn.io/create-default-disk: 'config'
+---
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: technitium
+spec:
+  staticEndpoints:
+    nodePort:
+      ports:
+      - port: 31020
+        endPort: 31029
+      selector:
+        node.longhorn.io/create-default-disk: 'config'
+---
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: homelab
+spec:
+  staticEndpoints:
+    nodePort:
+      ports:
+      - port: 31030
+        endPort: 31039
+      selector:
+        node.longhorn.io/create-default-disk: 'config'

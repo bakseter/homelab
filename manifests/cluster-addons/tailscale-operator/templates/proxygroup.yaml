@@ -2,7 +2,6 @@ apiVersion: tailscale.com/v1alpha1
 kind: ProxyGroup
 metadata:
   name: homelab
-  namespace: tailscale
 spec:
   type: kube-apiserver
   replicas: 2
@@ -13,7 +12,6 @@ apiVersion: tailscale.com/v1alpha1
 kind: ProxyGroup
 metadata:
   name: envoy-gateway
-  namespace: tailscale
 spec:
   type: ingress
   replicas: 2
@@ -22,7 +20,6 @@ apiVersion: tailscale.com/v1alpha1
 kind: ProxyGroup
 metadata:
   name: technitium
-  namespace: tailscale
 spec:
   type: ingress
   replicas: 2
