@@ -3,7 +3,7 @@ locals {
   initial_talos_version = "v1.12.1"
   # Talos upgrades are managed via tuppr.
   # This sets the version for OpenTofu resources.
-  talos_version           = "v1.14.8"
+  talos_version           = "v1.15.0"
   virtual_ip_controlplane = "192.168.30.190"
 
   config = yamldecode(file("${path.module}/manifests/config.yaml"))
