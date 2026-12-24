@@ -4,9 +4,6 @@ metadata:
   name: agentgateway-config
   namespace: agentgateway-system
 spec:
-  env:
-    - name: UI_BASE_PATH
-      value: agentgateway.int.bakseter.net
   service:
     spec:
       type: ClusterIP
@@ -26,15 +23,14 @@ spec:
             fsGroup: 65534
             seccompProfile:
               type: RuntimeDefault
-          volumes:
-            - name: data
-              emptyDir:
-                maxSize: 100Mi
           containers:
             - name: agentgateway
-              volumeMounts:
-                - name: data
-                  mountPath: /data
+              env:
+                - name: AGENTGATEWAY_DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: agentgateway-database-app
+                      key: uri
               securityContext:
                 allowPrivilegeEscalation: false
                 capabilities:
@@ -48,24 +44,9 @@ spec:
           key: catalog.json
   rawConfig:
     config:
+      adminAddr: 0.0.0.0:15000
       database:
-        url: 'sqlite:////data/data.db?mode=rwc'
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: agentgateway-data
-  namespace: agentgateway-system
-  labels:
-    recurring-job-group.longhorn.io/hetzner-backup: enabled
-    recurring-job.longhorn.io/source: enabled
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 100Mi
-  storageClassName: longhorn
+        url: $AGENTGATEWAY_DATABASE_URL
 ---
 apiVersion: v1
 kind: ConfigMap

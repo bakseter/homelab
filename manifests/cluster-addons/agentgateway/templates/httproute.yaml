@@ -127,18 +127,27 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /
-      backendRefs:
-        - group: ''
-          kind: Service
-          name: agentgateway-proxy
-          port: 80
-    - matches:
-        - path:
-            type: PathPrefix
             value: /ui
       backendRefs:
         - group: ''
           kind: Service
           name: agentgateway-proxy
           port: 15000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: agentgateway-proxy
+          port: 15000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - group: ''
+          kind: Service
+          name: agentgateway-proxy
+          port: 80

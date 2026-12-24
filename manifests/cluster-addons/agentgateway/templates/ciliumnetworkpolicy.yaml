@@ -114,6 +114,7 @@ spec:
           rules:
             dns:
               - matchName: 'agentgateway.agentgateway-system.svc.cluster.local'
+              - matchName: 'agentgateway-database-rw.agentgateway-system.svc.cluster.local'
               - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
               - matchName: 'mistral-reasoning-normalizer.agentgateway-system.svc.cluster.local'
 
@@ -124,6 +125,14 @@ spec:
       toPorts:
         - ports:
             - port: '9978'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: agentgateway-database
+      toPorts:
+        - ports:
+            - port: '5432'
               protocol: TCP
 
     - toEndpoints:
@@ -202,6 +211,7 @@ spec:
           rules:
             dns:
               - matchName: 'agentgateway.agentgateway-system.svc.cluster.local'
+              - matchName: 'agentgateway-database-rw.agentgateway-system.svc.cluster.local'
               - matchName: 'opentelemetry-collector-gateway.otel.svc.cluster.local'
               - matchName: 'oda-mcp.kagent.svc.cluster.local'
               - matchName: 'grafana-mcp.monitoring.svc.cluster.local'
@@ -216,6 +226,14 @@ spec:
       toPorts:
         - ports:
             - port: '9978'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: agentgateway-database
+      toPorts:
+        - ports:
+            - port: '5432'
               protocol: TCP
 
     - toEndpoints:
@@ -269,4 +287,46 @@ spec:
       toPorts:
         - ports:
             - port: '443'
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: agentgateway-database
+  namespace: agentgateway-system
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: agentgateway-database
+
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: agentgateway-proxy
+            gateway.networking.k8s.io/gateway-name: agentgateway-proxy
+        - matchLabels:
+            app.kubernetes.io/name: mcp-gateway
+            gateway.networking.k8s.io/gateway-name: mcp-gateway
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: '5432'
+              protocol: TCP
+            - port: '8000'
+              protocol: TCP
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
               protocol: TCP
