@@ -47,6 +47,9 @@ spec:
       adminAddr: 0.0.0.0:15000
       database:
         url: $AGENTGATEWAY_DATABASE_URL
+      standardAttributes:
+        user: 'default(apiKey.user_id, "unknown")'
+        group: 'default(apiKey.group, "unknown")'
 ---
 apiVersion: v1
 kind: ConfigMap
