@@ -15,11 +15,6 @@ agentgateway:
     seccompProfile:
       type: RuntimeDefault
 
-  gatewayClassParametersRefs:
-    agentgateway:
-      name: agentgateway-config
-      namespace: agentgateway-system
-
   istio:
     enabled: false
 
