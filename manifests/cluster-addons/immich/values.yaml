@@ -102,6 +102,7 @@ immich:
                 memory: 256Mi
               limits:
                 memory: 2Gi
+                gpu.intel.com/i915: '1'
             env:
               DB_HOSTNAME:
                 valueFrom:
