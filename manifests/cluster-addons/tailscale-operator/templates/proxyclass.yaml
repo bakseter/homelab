@@ -10,6 +10,16 @@ spec:
         endPort: 31009
       selector:
         node.longhorn.io/create-default-disk: 'config'
+  statefulSet:
+    pod:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  tailscale.com/parent-resource: envoy-gateway
+                  tailscale.com/parent-resource-type: proxygroup
+              topologyKey: bakseter.net/physical-node
 ---
 apiVersion: tailscale.com/v1alpha1
 kind: ProxyClass
@@ -23,6 +33,16 @@ spec:
         endPort: 31029
       selector:
         node.longhorn.io/create-default-disk: 'config'
+  statefulSet:
+    pod:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  tailscale.com/parent-resource: technitium
+                  tailscale.com/parent-resource-type: proxygroup
+              topologyKey: bakseter.net/physical-node
 ---
 apiVersion: tailscale.com/v1alpha1
 kind: ProxyClass
@@ -36,3 +56,13 @@ spec:
         endPort: 31039
       selector:
         node.longhorn.io/create-default-disk: 'config'
+  statefulSet:
+    pod:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  tailscale.com/parent-resource: homelab
+                  tailscale.com/parent-resource-type: proxygroup
+              topologyKey: bakseter.net/physical-node
