@@ -63,9 +63,7 @@ spec:
         - world
       toPorts:
         - ports:
-            - port: '31020'
-              endPort: 31029
-              protocol: UDP
+            - protocol: UDP
 
   egress:
     - toEndpoints:
@@ -131,9 +129,7 @@ spec:
         - world
       toPorts:
         - ports:
-            - port: '31000'
-              endPort: 31009
-              protocol: UDP
+            - protocol: UDP
 
   egress:
     - toEndpoints:
@@ -220,9 +216,7 @@ spec:
         - world
       toPorts:
         - ports:
-            - port: '31030'
-              endPort: 31039
-              protocol: UDP
+            - protocol: UDP
 
   egress:
     - toEndpoints:
