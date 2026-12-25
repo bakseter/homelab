@@ -59,6 +59,14 @@ spec:
         - fields:
             - type: '8'
 
+    - fromEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: '31020'
+              endPort: '31029'
+              protocol: UDP
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -118,6 +126,14 @@ spec:
       icmps:
         - fields:
             - type: '8'
+
+    - fromEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: '31000'
+              endPort: '31009'
+              protocol: UDP
 
   egress:
     - toEndpoints:
@@ -199,6 +215,14 @@ spec:
       icmps:
         - fields:
             - type: '8'
+
+    - fromEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: '31030'
+              endPort: '31039'
+              protocol: UDP
 
   egress:
     - toEndpoints:
