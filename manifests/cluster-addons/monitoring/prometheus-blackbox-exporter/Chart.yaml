@@ -3,5 +3,5 @@ name: prometheus-blackbox-exporter-umbrella
 version: 0.1.0
 dependencies:
   - name: prometheus-blackbox-exporter
-    version: 12.2.0
+    version: 13.0.0
     repository: oci://ghcr.io/prometheus-community/charts
