@@ -55,6 +55,7 @@ kube-prometheus-stack:
               - authentik
               - cnpg-system
               - envoy-gateway-system
+              - immich
               - iperf3
               - velero
 
