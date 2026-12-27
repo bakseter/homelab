@@ -7,6 +7,7 @@ spec:
   schedule: '0 0 * * *' # UTC
   template:
     ttl: 48h
+    itemOperationTimeout: 24h
     storageLocation: default
     snapshotMoveData: true
     includedResources:
@@ -26,6 +27,7 @@ spec:
   schedule: '0 8 * * *' # UTC
   template:
     ttl: 168h
+    itemOperationTimeout: 24h
     storageLocation: hetzner-hel1
     snapshotMoveData: true
     includedResources:
