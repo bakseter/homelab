@@ -24,7 +24,7 @@ velero:
     backupStorageLocation:
       - name: default
         provider: aws
-        bucket: bakseter-homelab-velero
+        bucket: bakseter-homelab-velero-new
         config:
           region: eu-central
           s3ForcePathStyle: true
