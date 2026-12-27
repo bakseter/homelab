@@ -7,7 +7,7 @@ spec:
   schedule: '0 0 * * *' # UTC
   template:
     ttl: 168h
-    storageLocation: default
+    storageLocation: default-new
     snapshotMoveData: true
     includedResources:
       - persistentvolumeclaims
