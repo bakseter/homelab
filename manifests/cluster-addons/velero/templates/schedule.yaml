@@ -6,6 +6,25 @@ metadata:
 spec:
   schedule: '0 0 * * *' # UTC
   template:
+    ttl: 48h
+    storageLocation: default
+    snapshotMoveData: true
+    includedResources:
+      - persistentvolumeclaims
+      - persistentvolumes
+      - secrets
+    labelSelector:
+      matchLabels:
+        bakseter.net/backup: 'true'
+---
+apiVersion: velero.io/v1
+kind: Schedule
+metadata:
+  name: daily-hetzner-hel1
+  namespace: velero
+spec:
+  schedule: '0 8 * * *' # UTC
+  template:
     ttl: 168h
     storageLocation: hetzner-hel1
     snapshotMoveData: true
