@@ -21,3 +21,4 @@ spec:
       app.kubernetes.io/name: immich-exporter
   podMetricsEndpoints:
     - port: http
+      interval: 120s # matches exporter
