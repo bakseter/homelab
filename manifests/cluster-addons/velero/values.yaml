@@ -1,5 +1,6 @@
 velero:
   snapshotsEnabled: true
+  deployNodeAgent: true
 
   image:
     repository: docker.io/velero/velero
