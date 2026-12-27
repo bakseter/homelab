@@ -3,6 +3,8 @@ kind: PodMonitor
 metadata:
   name: authentik-database
   namespace: authentik
+  labels:
+    release: kube-prometheus-stack
 spec:
   selector:
     matchLabels:

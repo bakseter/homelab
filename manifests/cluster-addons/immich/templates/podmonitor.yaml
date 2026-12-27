@@ -3,6 +3,8 @@ kind: PodMonitor
 metadata:
   name: immich-database
   namespace: immich
+  labels:
+    release: kube-prometheus-stack
 spec:
   selector:
     matchLabels:
@@ -15,6 +17,8 @@ kind: PodMonitor
 metadata:
   name: immich-exporter
   namespace: immich
+  labels:
+    release: kube-prometheus-stack
 spec:
   selector:
     matchLabels:
