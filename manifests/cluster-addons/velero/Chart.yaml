@@ -4,4 +4,4 @@ version: 0.1.0
 dependencies:
   - name: velero
     version: 12.2.6
-    repository: https://vmware-tanzu.github.io/helm-charts
+    repository: https://velero-io.github.io/helm-chart
