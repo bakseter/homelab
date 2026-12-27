@@ -224,8 +224,8 @@ spec:
               protocol: TCP
           rules:
             http:
-              method: GET
-              path: /metrics
+              - method: GET
+                path: /metrics
               
 
   egress:
