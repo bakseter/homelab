@@ -1,5 +1,4 @@
 velero:
-  replicas: 0 # TODO: remove
   snapshotsEnabled: true
   deployNodeAgent: false # TODO: change to true
 
