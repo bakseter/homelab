@@ -7,7 +7,7 @@ spec:
   schedule: '0 0 * * *' # UTC
   template:
     ttl: 168h
-    storageLocation: default-new
+    storageLocation: hetzner-hel1
     snapshotMoveData: true
     includedResources:
       - persistentvolumeclaims

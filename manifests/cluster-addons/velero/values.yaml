@@ -30,7 +30,7 @@ velero:
           s3ForcePathStyle: true
           s3Url: https://hel1.your-objectstorage.com
 
-      - name: default-new
+      - name: hetzner-hel1
         provider: aws
         bucket: bakseter-homelab-velero-new
         config:
