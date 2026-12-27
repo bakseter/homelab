@@ -1,0 +1,12 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: immich
+  namespace: immich
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana
+  folder: immich
+  url: https://raw.githubusercontent.com/moonD4rk/immich-exporter/3589e7e9fc8cd961baede22fe25e02cf74f1b8b0/grafana/dashboard.json
