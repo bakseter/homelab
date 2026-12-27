@@ -47,8 +47,8 @@ spec:
               protocol: TCP
           rules:
             http:
-              - path: /metrics
-                method: GET
+              - method: GET
+                path: /metrics
 
   egress:
     - toEndpoints:
@@ -95,8 +95,8 @@ spec:
               protocol: TCP
           rules:
             http:
-              - path: /metrics
-                method: GET
+              - method: GET
+                path: /metrics
 
   egress:
     - toEndpoints:
@@ -177,6 +177,10 @@ spec:
         - ports:
             - port: '9187'
               protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: /metrics
 
     - fromEndpoints:
         - matchLabels:
@@ -256,6 +260,19 @@ spec:
             - port: '5432'
               protocol: TCP
 
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '9127'
+              protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: /metrics
+
   egress:
     - toEndpoints:
         - matchLabels:
@@ -307,6 +324,19 @@ spec:
         - ports:
             - port: '5432'
               protocol: TCP
+
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: '9127'
+              protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: /metrics
 
   egress:
     - toEndpoints:
