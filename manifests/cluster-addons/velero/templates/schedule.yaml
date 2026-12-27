@@ -1,10 +1,11 @@
+# TODO: remove entire resource
 apiVersion: velero.io/v1
 kind: Schedule
 metadata:
   name: nightly
   namespace: velero
 spec:
-  schedule: '0 0 * * *' # UTC
+  schedule: '0 0 1 * *' # UTC
   template:
     ttl: 48h
     itemOperationTimeout: 24h
@@ -24,7 +25,8 @@ metadata:
   name: daily-hetzner-hel1
   namespace: velero
 spec:
-  schedule: '0 8 * * *' # UTC
+  # TODO: change to '0 0 * * *'
+  schedule: '0 0 1 * *' # UTC
   template:
     ttl: 168h
     itemOperationTimeout: 24h
