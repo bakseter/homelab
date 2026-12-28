@@ -18,3 +18,30 @@ parameters:
   csi.storage.k8s.io/node-stage-secret-namespace: 'longhorn-system'
   csi.storage.k8s.io/node-expand-secret-name: 'longhorn-encrypted'
   csi.storage.k8s.io/node-expand-secret-namespace: 'longhorn-system'
+---
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: longhorn-1
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+parameters:
+  numberOfReplicas: '1'
+---
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: longhorn-2
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+parameters:
+  numberOfReplicas: '2'
+---
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: longhorn-4
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+parameters:
+  numberOfReplicas: '4'
