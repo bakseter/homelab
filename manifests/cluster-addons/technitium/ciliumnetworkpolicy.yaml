@@ -70,7 +70,8 @@ spec:
         - 8.8.8.8/32
       icmps:
         - fields:
-            - type: '8'
+            - family: IPv4
+              type: EchoRequest
 
     - toFQDNs:
         - matchName: 'cdn.jsdelivr.net' # block rules

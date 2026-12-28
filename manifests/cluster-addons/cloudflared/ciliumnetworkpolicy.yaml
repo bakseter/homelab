@@ -31,7 +31,11 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*'
+              - matchPattern: '*.v2.argotunnel.com'
+              - matchName: 'api.cloudflare.com'
+              - matchName: 'update.argotunnel.com'
+              - matchName: 'cfd-features.argotunnel.com'
+              - matchName: 'cloudflared-gateway.envoy-gateway-system.svc.cluster.local'
 
     - toEndpoints:
         - matchLabels:
@@ -54,11 +58,13 @@ spec:
         - matchPattern: '*.v2.argotunnel.com'
       icmps:
         - fields:
-            - type: '8'
+            - family: IPv4
+              type: EchoRequest
 
     - toFQDNs:
         - matchName: 'api.cloudflare.com'
         - matchName: 'update.argotunnel.com'
+        - matchName: 'cfd-features.argotunnel.com'
       toPorts:
         - ports:
             - port: '443'

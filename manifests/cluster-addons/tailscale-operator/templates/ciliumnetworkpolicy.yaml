@@ -57,7 +57,8 @@ spec:
         - world
       icmps:
         - fields:
-            - type: '8'
+            - family: IPv4
+              type: EchoRequest
 
     - fromEntities:
         - world
@@ -125,7 +126,8 @@ spec:
         - world
       icmps:
         - fields:
-            - type: '8'
+            - family: IPv4
+              type: EchoRequest
 
     - fromEntities:
         - world
@@ -214,7 +216,8 @@ spec:
         - world
       icmps:
         - fields:
-            - type: '8'
+            - family: IPv4
+              type: EchoRequest
 
     - fromEntities:
         - world
