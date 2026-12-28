@@ -4,7 +4,8 @@ metadata:
   name: garage
   namespace: garage-operator-system
 spec:
-  zone: us-east-1
+  image: docker.io/dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
+  zone: homelab
   replication:
     factor: 2
   storage:
@@ -25,6 +26,9 @@ spec:
     rpcBindPort: 3901
     service:
       type: ClusterIP
+  s3Api:
+    bindPort: 3900
+    region: garage
   admin:
     adminTokenSecretRef:
       name: garage-admin-token
