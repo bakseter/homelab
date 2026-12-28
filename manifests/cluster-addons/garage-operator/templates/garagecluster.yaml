@@ -9,7 +9,7 @@ spec:
   replication:
     factor: 2
   storage:
-    replicas: 1
+    replicas: 2
     securityContext:
       runAsNonRoot: true
       runAsUser: 1000
@@ -25,7 +25,7 @@ spec:
     metadata:
       size: 1Gi
     data:
-      size: 10Gi
+      size: 75Gi
   gateway:
     replicas: 2
     containerSecurityContext:
