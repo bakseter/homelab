@@ -1,10 +1,17 @@
-machine:
-  kubelet:
-      image: ghcr.io/siderolabs/kubelet:v${k8s_version}
-cluster:
-  apiServer:
-      image: registry.k8s.io/kube-apiserver:v${k8s_version}
-  controllerManager:
-      image: registry.k8s.io/kube-controller-manager:v${k8s_version}
-  scheduler:
-      image: registry.k8s.io/kube-scheduler:v${k8s_version}
+apiVersion: v1alpha1
+kind: KubeletConfig
+image: ghcr.io/siderolabs/kubelet:v${k8s_version}
+%{ if node_type == "controlplane" ~}
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+image: registry.k8s.io/kube-apiserver:v${k8s_version}
+---
+apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+image: registry.k8s.io/kube-controller-manager:v${k8s_version}
+---
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+image: registry.k8s.io/kube-scheduler:v${k8s_version}
+%{~ endif ~}

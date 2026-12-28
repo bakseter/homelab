@@ -61,7 +61,8 @@ resource "talos_machine_configuration_apply" "controlplane_config_apply" {
     templatefile(
       "${path.module}/manifests/override-k8s-version-patches.yaml.tmpl",
       {
-        k8s_version = "1.35.0"
+        k8s_version = "1.37.3"
+        node_type   = "controlplane"
       }
     )
     */
@@ -127,7 +128,8 @@ resource "talos_machine_configuration_apply" "worker_config_apply" {
     templatefile(
       "${path.module}/manifests/override-k8s-version-patches.yaml.tmpl",
       {
-        k8s_version = "1.35.0"
+        k8s_version = "1.37.3"
+        node_type   = "worker"
       }
     )
     */
