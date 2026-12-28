@@ -194,7 +194,7 @@ data:
 
     Budgets:
 
-    - Hard cap: 30 tool calls per answer — file reads, searches, web fetches, and cluster queries all count.
+    - Hard cap: 100 tool calls per answer — file reads, searches, web fetches, and cluster queries all count.
     - If you hit the cap, stop and answer with what you have. Say what you could not check
       and name the exact command that would check it. That is a good answer, not a failure.
 
