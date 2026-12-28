@@ -8,6 +8,10 @@ spec:
   revisionHistoryLimit: 5
   template:
     spec:
+      dnsConfig:
+        options:
+          - name: ndots
+            value: '2'
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

@@ -31,12 +31,14 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: '*.v2.argotunnel.com.'
-              - matchName: 'api.cloudflare.com.'
-              - matchName: 'update.argotunnel.com.'
-              - matchName: 'cfd-features.argotunnel.com.'
-              - matchName: '_v2-origintunneld._tcp.argotunnel.'
-              - matchName: 'cloudflared-gateway.envoy-gateway-system.svc.cluster.local.'
+              rules:
+                - matchName: '_v2-origintunneld._tcp.argotunnel.com'
+                - matchPattern: '*.v2.argotunnel.com'
+                - matchName: 'api.cloudflare.com'
+                - matchName: 'update.argotunnel.com'
+                - matchName: 'cfd-features.argotunnel.com'
+                - matchName: 'cloudflared-gateway.envoy-gateway-system.svc.cluster.local'
+                - matchName: 'api.cftunnel.com'
 
     - toEndpoints:
         - matchLabels:
@@ -53,7 +55,7 @@ spec:
       toPorts:
         - ports:
             - port: '7844'
-              protocol: ANY # NOTE: could maybe be 'UDP'?
+              protocol: ANY
 
     - toFQDNs:
         - matchPattern: '*.v2.argotunnel.com'
@@ -65,8 +67,7 @@ spec:
     - toFQDNs:
         - matchName: 'api.cloudflare.com'
         - matchName: 'update.argotunnel.com'
-        - matchName: 'cfd-features.argotunnel.com'
-        - matchName: '_v2-origintunneld._tcp.argotunnel'
+        - matchName: 'api.cftunnel.com'
       toPorts:
         - ports:
             - port: '443'
