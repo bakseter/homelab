@@ -26,6 +26,7 @@ spec:
       size: 1Gi
     data:
       size: 75Gi
+      storageClassName: longhorn-2
   gateway:
     replicas: 2
     containerSecurityContext:
