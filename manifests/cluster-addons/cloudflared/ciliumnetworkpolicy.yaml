@@ -31,14 +31,13 @@ spec:
               protocol: ANY
           rules:
             dns:
-              rules:
-                - matchName: '_v2-origintunneld._tcp.argotunnel.com'
-                - matchPattern: '*.v2.argotunnel.com'
-                - matchName: 'api.cloudflare.com'
-                - matchName: 'update.argotunnel.com'
-                - matchName: 'cfd-features.argotunnel.com'
-                - matchName: 'cloudflared-gateway.envoy-gateway-system.svc.cluster.local'
-                - matchName: 'api.cftunnel.com'
+              - matchName: '_v2-origintunneld._tcp.argotunnel.com'
+              - matchPattern: '*.v2.argotunnel.com'
+              - matchName: 'api.cloudflare.com'
+              - matchName: 'update.argotunnel.com'
+              - matchName: 'cfd-features.argotunnel.com'
+              - matchName: 'cloudflared-gateway.envoy-gateway-system.svc.cluster.local'
+              - matchName: 'api.cftunnel.com'
 
     - toEndpoints:
         - matchLabels:
