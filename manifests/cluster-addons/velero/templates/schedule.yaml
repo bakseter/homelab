@@ -1,35 +1,13 @@
-# TODO: remove entire resource
-apiVersion: velero.io/v1
-kind: Schedule
-metadata:
-  name: nightly
-  namespace: velero
-spec:
-  schedule: '0 0 1 * *' # UTC
-  template:
-    ttl: 48h
-    itemOperationTimeout: 24h
-    storageLocation: default
-    snapshotMoveData: true
-    includedResources:
-      - persistentvolumeclaims
-      - persistentvolumes
-      - secrets
-    labelSelector:
-      matchLabels:
-        bakseter.net/backup: 'true'
----
 apiVersion: velero.io/v1
 kind: Schedule
 metadata:
   name: daily-hetzner-hel1
   namespace: velero
 spec:
-  # TODO: change to '0 0 * * *'
-  schedule: '0 0 1 * *' # UTC
+  schedule: '0 0 * * *' # UTC
   template:
     ttl: 168h
-    itemOperationTimeout: 24h
+    itemOperationTimeout: 23h
     storageLocation: hetzner-hel1
     snapshotMoveData: true
     includedResources:
