@@ -22,7 +22,6 @@ spec:
       capabilities:
         drop:
           - ALL
-     metadata:
     metadata:
       size: 1Gi
     data:
