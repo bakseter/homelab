@@ -10,6 +10,14 @@ spec:
     factor: 2
   storage:
     replicas: 2
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                garage.rajsingh.info/cluster: garage
+                garage.rajsingh.info/tier: storage
+            topologyKey: bakseter.net/physical-node
     securityContext:
       runAsNonRoot: true
       runAsUser: 1000
@@ -29,6 +37,14 @@ spec:
       storageClassName: longhorn-2
   gateway:
     replicas: 2
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                garage.rajsingh.info/cluster: garage
+                garage.rajsingh.info/tier: gateway
+            topologyKey: bakseter.net/physical-node
     containerSecurityContext:
       allowPrivilegeEscalation: false
       capabilities:
