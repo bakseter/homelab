@@ -1,0 +1,104 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-database
+  namespace: immich
+  labels:
+    bakseter.net/backup-primary: 'true'
+spec:
+  instances: 1
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.15-1.1.1@sha256:f5a17fa05faf25e81304ee95e9f920d8ae077ac4a4ef0a1251e09c7197cbb236
+  enablePDB: false
+  inheritedMetadata:
+    labels:
+      recurring-job.longhorn.io/source: enabled
+      recurring-job-group.longhorn.io/fstrim: enabled
+  affinity:
+    nodeSelector:
+      node.longhorn.io/create-default-disk: 'config'
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner
+  storage:
+    size: 3Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 1Gi
+  postgresql:
+    shared_preload_libraries:
+      - 'vchord.so'
+  enableSuperuserAccess: true
+  bootstrap:
+    initdb:
+      # Commands based on: https://immich.app/docs/administration/postgres-standalone/#without-superuser-permission
+      postInitApplicationSQL:
+        - CREATE EXTENSION vchord CASCADE;
+        - CREATE EXTENSION earthdistance CASCADE;
+---
+apiVersion: objectstorage.hetzner.bakseter.no/v1alpha1
+kind: Bucket
+metadata:
+  name: immich-backup
+  namespace: immich
+spec:
+  name: bakseter-homelab-barman-immich-backup
+  location: hel1
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: immich-database-daily
+  namespace: immich
+spec:
+  schedule: '0 0 12 * * *'
+  immediate: true
+  backupOwnerReference: self
+  cluster:
+    name: immich-database
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: hetzner
+  namespace: immich
+spec:
+  configuration:
+    destinationPath: s3://bakseter-homelab-barman-immich-backup/cnpg
+    endpointURL: https://hel1.your-objectstorage.com
+    s3AddressingStyle: path
+    s3Credentials:
+      accessKeyId:
+        name: hetzner-s3-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: hetzner-s3-credentials
+        key: ACCESS_SECRET_KEY
+      region:
+        name: hetzner-s3-credentials
+        key: AWS_REGION
+    wal:
+      compression: gzip
+  retentionPolicy: 30d
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: hetzner-s3-credentials
+  namespace: immich
+spec:
+  encryptedData:
+    ACCESS_KEY_ID: AgBef/vAi2tMLMyh6NVOVgIpWSxSFw7TFL0vNmLZOgZxr12GJKJVsMDSqTJtXEwtHet9aqS9aahfWxjsBUhpfJjl+PPNGYKYP2Br74uajdiEmyg/ubr/hubw5wd6Efnb59FSccxLnKs2eG+CyosW6mYVHF6BHHuFvGCvIuKX3jd34ShanZzt5ka/rmTTzB1b/0NPBP7LkM13v2XGb56AqxERg0uHfZw4+UgvTLzvibKYAAkyEQzXvToJWuInAPkYUkBdte6TGz42ljpG9ur1e5DNiLFyWI7L6sm0mLi+9FuD27862AgxiIRS/fMyWggfoz734Pkr81LEcvKIfrzsEVTtySSFqGmYWji91muE7ASnU7ZERxxmX2LE6z5S0+CH2lvDa3Gt7P/Gw1Yp2e5jDBig+IMUpcAqVmHPE+civnhepBZ+yOMsG1avgsENSjcRrRTooSkiI2A1fDbdoEY9cJPj3z5tqash1DmSJyc36Fj0Zoj5TketUujFROTl9zIrCaDutwFm90Xr1ivRlA6FBdcxAgyZUgS7XIkhRmrKkHCJDOmhwhPXMeHw33yHuwhZFCDxzBv0uX+5zqpiuyYbpjWHlbpJgG3aauE/9MQtcbPt2TpDom5pEYYGt+qDEKwhh1OcT/QVKHIeltP5m3S/tBVGi3PSqiRQ95BVMsqLGu1MReT1fTxuwjU9rpDEPqzcOP40YgHaQiIhycg70OoSU2tJg+8oMA==
+    ACCESS_SECRET_KEY: AgCV+TCC8s+VmQkjlpbV6FkGHP1fM9Cay/wUe7OOwYYOVsKkLp/DOtgjaT7HZQqWJs8i4+/CFr5WZWUAzYVKfafVqGkndFrbS64a8QjhYqbW9Xvsd69dXrGv3RcsKaQfDbn/1ln1xDbYSd/0SHe5pV+AVMN1wv3bhRcOtDDNoo+G0+61zUJ8pXyxRKlIuTm1Ca7Hrdzcm+PDyCukmxOOj+kp2jLXSUM8hn3GVhS4C7EWykuD6iCIgkz1DtaS7c0F5elNCBr/PsZlYkmUrq3r6/JJp4U5BFWF0HEImY2hBUny/kjHZoxjz1l9jtLdpL4PiyTrH9yN8nEy4e2gPYmi8Fuja6APtRla1PAk3MuGFyNz/TG+2iybaxroX0Kn+K2hYoIa/eguj7LiQKKJhKOXyxc0OFU3LvxJ/wHUCfjmlJBORBsxD7evZiO4q65OrAKWEmN7KNSjTMHqGemxvAhEW/1d9TJmHMVZY61W3s63jY1GGGCzR3BR9IkEelPeqTdQqyFGe6DmIYAipjNWZ2E1xPVn8NBttsc4lfnymUPtXEJZnhpLx4+phDN92ou7G1Ph7eWhLhc/daVNysjLqJOB4SfOTbp1ybAMAMPvKUX4e20D2Ul2/z1TTp7c63KDMRIefcGmSMgeU6sm0fQwajcka2VK0QlEZ+WyQZkdVk2ZUr/DSA8pBzPs9HoAz1YMk2iy3Q5KD4I5GhQTRP0NXDgKh13p2knejjqsAmUjP041GpG5OELe8v2AGRfj
+    AWS_REGION: AgDHuI2oBHrO0VMIzLZmB8hanrlvymK29ds5hlwUoeET7+yBJjDuusXuV8nNakiaFLygmCWupjOsAR37/GUjfJenY7iOV9TqdDmILvyBLtwXq9fPxKljv4SaqS2G3DhLokK1n1VY2EiKR0XLTt4VceXaPAZ/yHiaQAU7hcDbG78aSh6drGF+eoKe1JdIs7eOhY2p7cIAqatFh3N0AH+6WKbzE/qDnT6Q9WEmM5T5iw8Y+Zpjl2Cvv9XTGlNldZsIcaGD2r84/z4N29/zuaIS+GDFpLvSULA9dqMfAHDUDC9UuZ5kwrV1ChYP9523N3aUGO8Ha3VJSxiC/H2M8U7g+b+bNUbOmz+Gc/5pTF7BEOpy73HEFrgQgSnKq4t8nmD0cjp6eEb9I6WyXJQv4vYBXEKJRs5Q8l+k0w4deuQgN3aFqptXkQIzmY4lutCOZAB1Z0n0jKqtp+F9PcD8db40QWGRiw3KTx9VespH+A6B1xId4odrN/vx96BGmpAihu9bDHK22CBn1MRm5W0ZwNMByc5JzPWK8LAYArsjs//vaoifPwLLwwxsbzR8dldH4HbkLHGamVV/SHDD6jEqa+MQzzWbZhCS81gileg4iE/SoIVVvOqPz0SfsozjpJzgQ1EQ7OvTnL1wKlhTufYvyO+SsN0PJuxrqSHKD+8CFH83HiXBTuXtFt1o9wBtU11sNY+73SIuxQQr
+  template:
+    metadata:
+      name: hetzner-s3-credentials
+      namespace: immich
