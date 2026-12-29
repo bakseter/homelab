@@ -52,11 +52,15 @@ spec:
   deletionPolicy: Retain
 ---
 apiVersion: postgresql.cnpg.io/v1
-kind: Backup
+kind: ScheduledBackup
 metadata:
-  name: authentik-database
+  name: authentik-database-daily
   namespace: authentik
 spec:
+  schedule: '0 0 12 * * *'
+  immediate: true
+  suspend: false
+  backupOwnerReference: self
   cluster:
     name: authentik-database
   method: plugin
