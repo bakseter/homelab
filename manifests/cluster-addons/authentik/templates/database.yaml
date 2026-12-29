@@ -43,12 +43,8 @@ metadata:
   name: authentik-backup
   namespace: authentik
 spec:
-  name: bakseter-barman-authentik-backup
+  name: bakseter-homelab-barman-authentik-backup
   location: hel1
-  credentialsSecretRef:
-    name: hetzner-credentials
-    accessKeyKey: ACCESS_KEY_ID
-    secretKeyKey: ACCESS_SECRET_KEY
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
@@ -72,7 +68,7 @@ metadata:
   namespace: authentik
 spec:
   configuration:
-    destinationPath: s3://bakseter-barman-authentik-backup/cnpg
+    destinationPath: s3://bakseter-homelab-barman-authentik-backup/cnpg
     endpointURL: https://hel1.your-objectstorage.com
     s3AddressingStyle: path
     s3Credentials:
