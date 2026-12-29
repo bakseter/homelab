@@ -1,0 +1,61 @@
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageBucket
+metadata:
+  name: loki-chunks
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+    namespace: garage-operator-system
+  quotas:
+    maxSize: 25Gi
+---
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageBucket
+metadata:
+  name: loki-ruler
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+    namespace: garage-operator-system
+  quotas:
+    maxSize: 100Mi
+---
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageBucket
+metadata:
+  name: loki-admin
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+    namespace: garage-operator-system
+  quotas:
+    maxSize: 100Mi
+---
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageKey
+metadata:
+  name: loki-garage-key
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+    namespace: garage-operator-system
+  bucketPermissions:
+    - bucketRef:
+        name: loki-chunks
+      read: true
+      write: true
+    - bucketRef:
+        name: loki-ruler
+      read: true
+      write: true
+    - bucketRef:
+        name: loki-admin
+      read: true
+      write: true
+  secretTemplate:
+    accessKeyIdKey: AWS_ACCESS_KEY_ID
+    secretAccessKeyKey: AWS_SECRET_ACCESS_KEY

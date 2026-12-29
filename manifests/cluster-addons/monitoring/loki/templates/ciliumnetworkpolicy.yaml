@@ -1,39 +1,6 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: loki-create-s3-buckets
-  namespace: monitoring
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/instance: loki
-      app.kubernetes.io/name: create-s3-buckets
-
-  egress:
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: '53'
-              protocol: ANY
-          rules:
-            dns:
-              - matchPattern: '*'
-
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
-      toPorts:
-        - ports:
-            - port: '9000'
-              protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
   name: loki-query-frontend
   namespace: monitoring
 spec:
@@ -113,11 +80,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -237,11 +204,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -476,11 +443,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -589,11 +556,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -694,11 +661,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
@@ -785,9 +752,9 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
-              protocol: ANY
+            - port: '3900'
+              protocol: TCP

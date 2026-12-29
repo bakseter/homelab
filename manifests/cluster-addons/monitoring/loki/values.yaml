@@ -2,7 +2,7 @@ loki:
   global:
     extraEnvFrom:
       - secretRef:
-          name: rustfs-s3-credentials
+          name: loki-garage-key
 
   loki:
     analytics:
@@ -26,7 +26,7 @@ loki:
 
     storage_config:
       aws:
-        endpoint: http://rustfs-svc.rustfs.svc.cluster.local:9000
+        endpoint: http://garage.garage-operator-system.svc.cluster.local:3900
         bucketnames: loki-chunks
         s3forcepathstyle: true
         access_key_id: ${AWS_ACCESS_KEY_ID}
@@ -40,8 +40,8 @@ loki:
         ruler: loki-ruler
         admin: loki-admin
       s3:
-        endpoint: http://rustfs-svc.rustfs.svc.cluster.local:9000
-        region: us-east-1
+        endpoint: http://garage.garage-operator-system.svc.cluster.local:3900
+        region: homelab
         accessKeyId: ${AWS_ACCESS_KEY_ID}
         secretAccessKey: ${AWS_SECRET_ACCESS_KEY}
         signatureVersion: v4
