@@ -37,7 +37,8 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: 'nothing'
+              - matchName: 'barman-cloud.cnpg-system.svc.cluster.local'
+              - matchName: '_grpc_config.barman-cloud.cnpg-system.svc.cluster.local'
 
     - toEntities:
         - kube-apiserver
