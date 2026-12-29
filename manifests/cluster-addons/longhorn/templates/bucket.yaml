@@ -1,0 +1,12 @@
+apiVersion: objectstorage.hetzner.bakseter.no/v1alpha1
+kind: Bucket
+metadata:
+  name: longhorn-backup
+  namespace: longhorn-system
+spec:
+  name: bakseter-homelab-longhorn
+  location: hel1
+  credentialsSecretRef:
+    name: longhorn-backup-secret
+    accessKeyKey: AWS_ACCESS_KEY_ID
+    secretKeyKey: AWS_SECRET_ACCESS_KEY
