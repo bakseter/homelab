@@ -40,7 +40,7 @@ _(list might not be 100% up to date)_
 - **Argo CD** for GitOps
 - **Sealed Secrets** for secret management
 - **Longhorn** for block storage
-- **RustFS** for S3 storage
+- **Garage Operator** for S3 storage
 - **democratic-csi** for NFS storage
 - **Velero** for backups
 - **Loki**, **Grafana Operator**, **Tempo**, **Prometheus** and **Alertmanager** for monitoring
