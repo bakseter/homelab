@@ -69,8 +69,9 @@ spec:
       name: garage-admin-token
       key: admin-token
     webUI:
+      hostname: garage.int.bakseter.net
+      scheme: https
       gateway:
-        hostname: garage.int.bakseter.net
         parentRefs:
           - group: gateway.networking.k8s.io
             kind: Gateway
