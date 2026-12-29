@@ -212,6 +212,7 @@ spec:
             dns:
               - matchName: 'kubernetes.default.svc.cluster.local'
               - matchName: 'authentik-database-rw.authentik.svc.cluster.local'
+              - matchName: 'hel1.your-objectstorage.com'
 
     - toEntities:
         - kube-apiserver
@@ -235,6 +236,13 @@ spec:
       toPorts:
         - ports:
             - port: '8000'
+              protocol: TCP
+
+    - toFQDNs:
+        - matchName: 'hel1.your-objectstorage.com'
+      toPorts:
+        - ports:
+            - port: '443'
               protocol: TCP
 ---
 apiVersion: cilium.io/v2
