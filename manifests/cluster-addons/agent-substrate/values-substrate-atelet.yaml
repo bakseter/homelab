@@ -4,10 +4,10 @@ preview:
 
 objectStore:
   backend: s3
-  endpoint: http://rustfs-svc.rustfs.svc.cluster.local:9000
-  region: us-east-1
+  endpoint: http://garage.garage-operator-system.svc.cluster.local:3900
+  region: homelab
   pathStyle: true
-  credentialsSecret: rustfs-credentials
+  credentialsSecret: ate-garage-key
 
 otel:
   endpoint: http://opentelemetry-collector-gateway.otel.svc.cluster.local:4317

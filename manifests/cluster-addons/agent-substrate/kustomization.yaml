@@ -32,7 +32,7 @@ helmCharts:
 resources:
   - ciliumnetworkpolicy.yaml
   - configmap.yaml
-  - job.yaml
+  - garagebucket.yaml
   - namespace.yaml
   - sealedsecret.yaml
 

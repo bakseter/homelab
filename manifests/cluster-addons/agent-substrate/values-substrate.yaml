@@ -37,20 +37,20 @@ postgres:
 objectStorePlugin:
   extraEnv:
     - name: AWS_REGION
-      value: us-east-1
+      value: homelab
     - name: AWS_ENDPOINT_URL
-      value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+      value: http://garage.garage-operator-system.svc.cluster.local:9000
     - name: AWS_S3_USE_PATH_STYLE
       value: 'true'
     - name: AWS_ACCESS_KEY_ID
       valueFrom:
         secretKeyRef:
-          name: rustfs-credentials
+          name: ate-garage-key
           key: AWS_ACCESS_KEY_ID
     - name: AWS_SECRET_ACCESS_KEY
       valueFrom:
         secretKeyRef:
-          name: rustfs-credentials
+          name: ate-garage-key
           key: AWS_SECRET_ACCESS_KEY
 
 otel:
