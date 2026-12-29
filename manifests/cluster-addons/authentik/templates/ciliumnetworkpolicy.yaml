@@ -210,7 +210,6 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: 'kubernetes.default.svc.cluster.local'
               - matchName: 'authentik-database-rw.authentik.svc.cluster.local'
               - matchName: 'hel1.your-objectstorage.com'
 
