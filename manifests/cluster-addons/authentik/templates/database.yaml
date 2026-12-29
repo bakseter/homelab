@@ -1,0 +1,103 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: authentik-database
+  namespace: authentik
+  labels:
+    bakseter.net/backup-primary: 'true'
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-trixie@sha256:9955fe9f9b675c4c4ac3891b96ea58a69dc7e029211c9d6a6cd1b2b68deb57c9
+  inheritedMetadata:
+    labels:
+      recurring-job.longhorn.io/source: enabled
+      recurring-job-group.longhorn.io/fstrim: enabled
+  affinity:
+    nodeSelector:
+      node.longhorn.io/create-default-disk: 'config'
+    enablePodAntiAffinity: true
+    topologyKey: bakseter.net/physical-node
+    podAntiAffinityType: required
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred
+  storage:
+    size: 12Gi
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      memory: 2Gi
+---
+apiVersion: objectstorage.hetzner.bakseter.no/v1alpha1
+kind: Bucket
+metadata:
+  name: authentik-backup
+  namespace: authentik
+spec:
+  name: bakseter-barman-authentik-backup
+  location: hel1
+  credentialsSecretRef:
+    name: hetzner-credentials
+    accessKeyKey: ACCESS_KEY_ID
+    secretKeyKey: ACCESS_SECRET_KEY
+  deletionPolicy: Retain
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  name: authentik-database
+  namespace: authentik
+spec:
+  cluster:
+    name: authentik-database
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: hetzner
+  namespace: authentik
+spec:
+  configuration:
+    destinationPath: s3://bakseter-barman-authentik-backup/cnpg
+    endpointURL: https://hel1.your-objectstorage.com
+    s3AddressingStyle: path
+    s3Credentials:
+      accessKeyId:
+        name: hetzner-s3
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: hetzner-s3
+        key: ACCESS_SECRET_KEY
+      region:
+        name: hetzner-s3
+        key: AWS_REGION
+    wal:
+      compression: gzip
+  retentionPolicy: 30d
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: hetzner-credentials
+  namespace: authentik
+spec:
+  encryptedData:
+    ACCESS_KEY_ID: AgCcsUsh4DJ3uYUBQaRT7VarRvrUv00SEY+egjWZOvUKcu1WxgJUE1lIdB09+gjrd8AjY+3asmVXemUOLp4PWX75zv28Q6XK9Fm6qo9WwuoB6uNnMQ/mHEvj4Qv+Mg+gF6KltiRPkVceB58/AMFYU4a4CZCNR+SzrhGFWeeaGhRGNBqKHMBCGd7BC58b9Yb5wcTB9MOGTPa+R5eHrrsKnnraX1VjAXtfXevbQornghMDKYq9AUpqogdgE08clVfDopGBDOWFGMwFdRgZqEIPRVhYP4Vn92KnO2zaWrnFHYpSR/P507SnC8aR8Lma/M7UXQiToYfRIdp6u714EZ5YxX6rYd3zOCBFZtYwRM9dbtxM6imL+Djn9Qzt6FtqsOlFLiQJSfEknhyBDdPrB6InCDeDvQBpwul8TjAAZFqN+iwraYOniXTWhLboyp8+fZoJqWHbZ/m0J6/ju//zDqjcBuRJDe5V+WWeOl3p9PqdAeixDg8ytDha0bqjnzBDQBVwhALDO+3R/7FTY/GQ+tvq8BbwlrxYvtvqYt3oJXya9bo6GjipFtEKgK0qGtRzSjiaD655N/T0zH0K0NVXaWngs4zfT1zRZ5asjRfXfi8Hw57hpmtams7HiuA2AhT8v7T+K4zGBUyvWtsJWu8XhOpyg5+H7aeEZgVcskOOq/VzpadPWoo4eP+PRm/NqwUfkZ+ZeXN3YMnCd9EBHIOI+3fyMvxooH4Bww==
+    ACCESS_SECRET_KEY: AgCgw7RnA7l4lOXUnDVUg8JOdMdTcHumlcMYf2JyEjAEteAg1h/fJj01WwSZbBOivXekE7pf42ymMcx+8dVjTAXasAaOR77A+BEDAdbhjBCoDzAJTQkMZHQmPjyW5qAOjIIdPKN4CCRS4k4tNjEEiHgiohjlU3P04uh+zJAzXjPrtga6JmR/ZOXtGySbcyZ01OcCrlhn8vs/HXaow/ubQ6ni3DyCtOe+B48SOC112nfEl6J1aYtexiKOSp+ymKZ3YHnU8pqg2JZhB8HU//j7cJiNySv761Rn3HB7mD7OwreKWCeCg/XLaoA7WDbA1rrwBMQnHGso89+MfO5r5I2giphW4662uEmnm/YqrE7PCZwxd1joQ0fiDHCP3L0BpXeaRfUFmapkYCU5rcls3ZcOGYZF1ORtwhlzCKpb021qX56MkYuMIFET1j7UgN9x2EaUUVaC9E2K2YO+vtnsUAtP3qakhnChotS88fcX2iLTehoJ1rT6GbqdfFYuytkfThnK5V5kmSv0R5N8KqUJzFTBGIcXYouSILKrZH5ODmsJQONKdhZPoCgQnAci1ZldWCHfGhCgVvPA/zkcjEUNU4zNea5S2BXnb4ZCmwMPg3f62lsX5m/1lNy98WQmCspd456uhHOH3zgZlzoY3Zoepe7gFXgWa/j/bASpbBN2kN3H2T0/eGKdo6RgTyuQ2YLMmRT7D6AvV8lVGcEBihFAgOMeEth6H7PCRg==
+    AWS_REGION: AgAwwPqGbGswfnMv1PzxW1A2NqBaHJx2cu+E1jApAXIJLnl70QOcQIJahmnNoMFC08b6bRG+Q2+9WNAsXM3P4YkHj0ADxcwZCLpfypWWCnrmjvy6UKgCKeCfUN5r4zG74FMT4eAfwA3QU6Nxf9lTGaoCDHt/0c64l21ySz+VknZIVgmaSCWWea5rwD9RacbV+GfYl2lWtp/z+U2yTUMCkkBHVpI676WVBggRF8HU3KzpPaE1BzT3t9Zy8wVS6dUZsnPuPcS0/MsCCqEAzPSBPfpJd/6Cdx+sc0YQWLR74v+ihnb6Nm3EeQGoAF2kE4yhEXU9tCy90L+qwVG2vocYuZPF6Nr3e6r1BfnGnNEPU8Xkz6/wgXxPN3CHLJqelOWbH+qTHIy5KDz1eVSEAUupkddu+Dcbuqn2zaGl39DOdoyjkT2gGgNcGpWcaRejYdqc6kDHl+aVU+zzYufg6mNTD9Krfqj30J/ymdwWwrnMV2mXolzws034IqNSUmppZckD/UsvSQutePiMW7+DUfx0yDCpCVlhU8KGN1X3lhym7gzpP3ZJdlIVG6q9J53uf0ikhTpcsrtA8qm8kBPHJd0Aene1bkuw1+E5EvcPQALjvkJ6HSaCwkMDRJE84ZKQr7FWk0Kchgffy507pU/MAoij+D4jTM34q/nHBEG2NzysikrmAlt40/eO9IUsHhUFtAAA8mOoq5YJ
+  template:
+    metadata:
+      name: hetzner-credentials
+      namespace: authentik
