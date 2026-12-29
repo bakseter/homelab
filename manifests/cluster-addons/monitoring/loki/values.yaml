@@ -41,7 +41,7 @@ loki:
         admin: loki-admin
       s3:
         endpoint: http://garage.garage-operator-system.svc.cluster.local:3900
-        region: homelab
+        region: garage
         accessKeyId: ${AWS_ACCESS_KEY_ID}
         secretAccessKey: ${AWS_SECRET_ACCESS_KEY}
         signatureVersion: v4

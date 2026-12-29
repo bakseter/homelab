@@ -5,7 +5,7 @@ preview:
 objectStore:
   backend: s3
   endpoint: http://garage.garage-operator-system.svc.cluster.local:3900
-  region: homelab
+  region: garage
   pathStyle: true
   credentialsSecret: ate-garage-key
 

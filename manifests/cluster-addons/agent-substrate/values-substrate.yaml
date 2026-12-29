@@ -37,7 +37,7 @@ postgres:
 objectStorePlugin:
   extraEnv:
     - name: AWS_REGION
-      value: homelab
+      value: garage
     - name: AWS_ENDPOINT_URL
       value: http://garage.garage-operator-system.svc.cluster.local:9000
     - name: AWS_S3_USE_PATH_STYLE
