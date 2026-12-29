@@ -6,7 +6,3 @@ metadata:
 spec:
   name: bakseter-homelab-longhorn
   location: hel1
-  credentialsSecretRef:
-    name: longhorn-backup-secret
-    accessKeyKey: AWS_ACCESS_KEY_ID
-    secretKeyKey: AWS_SECRET_ACCESS_KEY
