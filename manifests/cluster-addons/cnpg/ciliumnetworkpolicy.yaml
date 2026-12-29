@@ -38,21 +38,22 @@ spec:
           rules:
             dns:
               - matchName: 'nothing'
-        - toEntities:
-            - kube-apiserver
-          toPorts:
-            - ports:
-                - port: '6443'
-                  protocol: TCP
 
-        - toEndpoints:
-            - matchExpressions:
-                - key: 'k8s:io.kubernetes.pod.namespace'
-                  operator: Exists
-                - key: 'k8s:app.kubernetes.io/managed-by'
-                  operator: In
-                  values:
-                    - cloudnative-pg
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: '6443'
+              protocol: TCP
+
+    - toEndpoints:
+        - matchExpressions:
+            - key: 'k8s:io.kubernetes.pod.namespace'
+              operator: Exists
+            - key: 'k8s:app.kubernetes.io/managed-by'
+              operator: In
+              values:
+                - cloudnative-pg
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
