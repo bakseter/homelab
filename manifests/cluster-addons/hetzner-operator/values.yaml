@@ -1,1 +1,3 @@
-hetzner-operator: {}
+hetzner-operator:
+  existingSecret:
+    name: hetzner-operator-s3-credentials
