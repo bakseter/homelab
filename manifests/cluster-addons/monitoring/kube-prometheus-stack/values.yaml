@@ -57,6 +57,7 @@ kube-prometheus-stack:
               - envoy-gateway-system
               - immich
               - iperf3
+              - mandagsmiddag
               - velero
 
       probeNamespaceSelector:
