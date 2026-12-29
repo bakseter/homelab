@@ -1,0 +1,8 @@
+apiVersion: objectstorage.hetzner.bakseter.no/v1alpha1
+kind: Bucket
+metadata:
+  name: velero
+  namespace: velero
+spec:
+  name: bakseter-homelab-velero-new
+  location: hel1
