@@ -11,6 +11,7 @@ spec:
           - key: kubernetes.io/metadata.name
             operator: In
             values:
+              - ate-system
               - monitoring
 
     - kind: GarageKey
@@ -19,4 +20,5 @@ spec:
           - key: kubernetes.io/metadata.name
             operator: In
             values:
+              - ate-system
               - monitoring
