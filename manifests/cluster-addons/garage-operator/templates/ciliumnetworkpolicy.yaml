@@ -113,12 +113,6 @@ spec:
             - port: '3900'
               protocol: TCP
 
-    - fromEndpoints:
-      toPorts:
-        - ports:
-            - port: '3903'
-              protocol: TCP
-
   egress:
     - toEndpoints:
         - matchLabels:
