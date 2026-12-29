@@ -6,7 +6,7 @@ tempo:
 
     extraEnvFrom:
       - secretRef:
-          name: rustfs-s3-credentials
+          name: tempo-garage-key
 
     reportingEnabled: false
 
@@ -17,7 +17,6 @@ tempo:
         backend: s3
         s3:
           bucket: tempo
-          endpoint: rustfs-svc.rustfs.svc.cluster.local:9000
           insecure: true
 
     metricsGenerator:

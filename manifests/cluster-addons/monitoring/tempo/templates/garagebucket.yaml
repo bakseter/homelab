@@ -1,0 +1,28 @@
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageBucket
+metadata:
+  name: tempo
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+  quotas:
+    maxSize: 10Gi
+---
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageKey
+metadata:
+  name: tempo-garage-key
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+  bucketPermissions:
+    - bucketRef:
+        name: tempo
+      read: true
+      write: true
+  secretTemplate:
+    accessKeyIdKey: AWS_ACCESS_KEY_ID
+    secretAccessKeyKey: AWS_SECRET_ACCESS_KEY
+    endpointKey: AWS_ENDPOINT_URL_S3
