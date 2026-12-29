@@ -75,13 +75,13 @@ spec:
     s3AddressingStyle: path
     s3Credentials:
       accessKeyId:
-        name: hetzner-s3
+        name: hetzner-credentials
         key: ACCESS_KEY_ID
       secretAccessKey:
-        name: hetzner-s3
+        name: hetzner-credentials
         key: ACCESS_SECRET_KEY
       region:
-        name: hetzner-s3
+        name: hetzner-credentials
         key: AWS_REGION
     wal:
       compression: gzip
