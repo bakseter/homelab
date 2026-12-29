@@ -55,6 +55,14 @@ spec:
               operator: In
               values:
                 - cloudnative-pg
+
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: plugin-barman-cloud
+      toPorts:
+        - ports:
+            - port: '9090'
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -65,6 +73,16 @@ spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: plugin-barman-cloud
+
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: cloudnative-pg
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: '9090'
+              protocol: TCP
 
   egress:
     - toEntities:
