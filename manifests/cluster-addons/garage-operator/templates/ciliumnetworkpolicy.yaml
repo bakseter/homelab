@@ -54,8 +54,7 @@ metadata:
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: garage
-      app.kubernetes.io/managed-by: garage-operator
+      garage.rajsingh.info/cluster: garage
 
   ingress:
     - fromEndpoints:
@@ -97,20 +96,8 @@ spec:
             app.kubernetes.io/component: querier
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/instance: loki
-            app.kubernetes.io/name: create-s3-buckets
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/instance: tempo
-            app.kubernetes.io/name: create-s3-buckets
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/instance: tempo
             app.kubernetes.io/name: tempo
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: ate-system
-            app.kubernetes.io/instance: ate
-            app.kubernetes.io/name: create-s3-buckets
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: ate-system
             app: atelet

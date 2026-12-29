@@ -17,6 +17,7 @@ tempo:
         backend: s3
         s3:
           bucket: tempo
+          endpoint: garage.garage-operator-system.svc.cluster.local:3900
           insecure: true
 
     metricsGenerator:

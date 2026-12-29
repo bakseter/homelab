@@ -43,11 +43,11 @@ spec:
 
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: rustfs
-            app.kubernetes.io/name: rustfs
+            k8s:io.kubernetes.pod.namespace: garage-operator-system
+            garage.rajsingh.info/cluster: garage
       toPorts:
         - ports:
-            - port: '9000'
+            - port: '3900'
               protocol: TCP
 
     - toEndpoints:
