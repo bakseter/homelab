@@ -22,25 +22,19 @@ spec:
   namespaceResourceWhitelist:
     - group: 'apps'
       kind: Deployment
-
     - group: 'apps'
       kind: ReplicaSet
 
     - group: ''
       kind: Pod
-
     - group: ''
       kind: Service
-
     - group: ''
       kind: ConfigMap
-
     - group: ''
       kind: Secret
-
     - group: ''
       kind: ServiceAccount
-
     - group: ''
       kind: PersistentVolumeClaim
 
@@ -49,7 +43,6 @@ spec:
 
     - group: 'rbac.authorization.k8s.io'
       kind: Role
-
     - group: 'rbac.authorization.k8s.io'
       kind: RoleBinding
 
@@ -61,33 +54,36 @@ spec:
 
     - group: 'postgresql.cnpg.io'
       kind: Cluster
-
     - group: 'postgresql.cnpg.io'
       kind: Database
+    - group: 'postgresql.cnpg.io'
+      kind: ScheduledBackup
+    - group: 'postgresql.cnpg.io'
+      kind: Backup
 
     - group: 'monitoring.coreos.com'
       kind: ServiceMonitor
-
     - group: 'monitoring.coreos.com'
       kind: PodMonitor
-
     - group: 'monitoring.coreos.com'
       kind: PrometheusRule
-
-    - group: 'grafana.integreatly.org'
-      kind: GrafanaFolder
 
     - group: 'grafana.integreatly.org'
       kind: GrafanaDashboard
 
     - group: 'gateway.envoyproxy.io'
       kind: SecurityPolicy
-
     - group: 'gateway.envoyproxy.io'
       kind: BackendTrafficPolicy
 
     - group: 'bitnami.com'
       kind: SealedSecret
+
+    - group: 'objectstorage.hetzner.bakseter.no'
+      kind: Bucket
+
+    - group: 'barmancloud.cnpg.io'
+      kind: ObjectStore
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
