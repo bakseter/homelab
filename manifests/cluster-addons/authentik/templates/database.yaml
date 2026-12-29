@@ -49,7 +49,6 @@ spec:
     name: hetzner-credentials
     accessKeyKey: ACCESS_KEY_ID
     secretKeyKey: ACCESS_SECRET_KEY
-  deletionPolicy: Retain
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
@@ -59,7 +58,6 @@ metadata:
 spec:
   schedule: '0 0 12 * * *'
   immediate: true
-  suspend: false
   backupOwnerReference: self
   cluster:
     name: authentik-database
