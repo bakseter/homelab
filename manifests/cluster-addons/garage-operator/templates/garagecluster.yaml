@@ -68,3 +68,11 @@ spec:
     adminTokenSecretRef:
       name: garage-admin-token
       key: admin-token
+    webUI:
+      gateway:
+        hostname: garage.int.bakseter.net
+        parentRefs:
+          - group: gateway.networking.k8s.io
+            kind: Gateway
+            name: tailscale-int
+            namespace: tailscale

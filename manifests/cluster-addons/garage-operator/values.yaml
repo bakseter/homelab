@@ -1,1 +1,3 @@
-garage-operator: {}
+garage-operator:
+  gatewayAPI:
+    enabled: true
