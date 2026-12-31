@@ -3,5 +3,5 @@ name: loki-umbrella
 version: 0.1.0
 dependencies:
   - name: loki
-    version: 22.8.2
+    version: 22.8.3
     repository: oci://ghcr.io/grafana-community/helm-charts
